@@ -1,0 +1,7 @@
+/* Shared controls across every dashboard tab. */
+html body button,html body input[type="submit"],html body input[type="button"]{appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px 14px;margin:4px 4px 4px 0;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#1e40af;font:600 14px/1.4 system-ui,-apple-system,sans-serif;letter-spacing:normal;text-align:center;vertical-align:middle;cursor:pointer;box-shadow:0 1px 2px #0f172a08;transition:background .15s,border-color .15s}
+html body button:hover:not(:disabled),html body input[type="submit"]:hover:not(:disabled){background:#eff6ff;border-color:#93b4e8}
+html body button:active:not(:disabled){background:#dbeafe}
+html body button:focus-visible,html body input[type="submit"]:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+html body button:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+html body button[hidden]{display:none!important}

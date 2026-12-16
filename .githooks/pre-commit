@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+import re, subprocess, sys, shutil
+def git(*args):
+    return subprocess.check_output(['git', *args])
+paths = git('diff','--cached','--name-only','-z','--diff-filter=ACMRT').split(b'\0')
+private = re.compile(rb'(?i)(?:^|/)(?:\.env(?!\.example$)|creds\.txt|credentials|backups/|state/|\.local/|melee-assets/)|\.(?:sqlite\d*|db|ofx|qfx|pem|key|p12|pcap|egf|eif|emf|epf|esf|enf|ecf|rgba|dat|sf2|zip|wav|mp3|m4a|ttf|jpe?g|png)$')
+sensitive = re.compile(rb'(?i)/[U]sers/[^/\s]+/|[\w.-]+\.tail[\da-f]+\.ts\.net|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY|(?:access|public|item)-(?:production|sandbox)-[a-f0-9-]{30,}|[\w.+-]+@(?:gmail|icloud|yahoo|hotmail|outlook)\.com|[\w.+-]+@[\w.-]+\.edu\b|\b\d{3}-\d{2}-\d{4}\b|\b(?:production|sandbox)-[0-9a-f-]{36}\b|HubMeleeStartAssets=\{|Hub(?:HuntMembership|SceneTracks)=\{"|id="eo-auction-catalog">\[\[')
+paths = list(filter(None, paths))
+allowed = set(git('show', ':.gitignore').splitlines())
+for path in paths:
+    if b'!/' + path not in allowed:
+        sys.exit('File missing from the staged public allowlist: ' + path.decode(errors='replace'))
+if any(b'\n' in path for path in paths):
+    sys.exit('Review filename containing a newline')
+objects = subprocess.run(['git', 'cat-file', '--batch'], input=b''.join(
+    b':'+path+b'\n' for path in paths), stdout=subprocess.PIPE, check=True)
+from io import BytesIO
+stream = BytesIO(objects.stdout)
+for path in paths:
+    _, kind, size = stream.readline().split()
+    if kind != b'blob': sys.exit('Review non-file entry')
+    data = stream.read(int(size))
+    stream.read(1)
+    if private.search(path) or b'\0' in data or sensitive.search(data):
+        sys.exit('Review excluded or sensitive file: '+path.decode(errors='replace'))
+scanner = shutil.which('gitleaks') or shutil.which(git('rev-parse','--git-path','gitleaks').decode().strip())
+if not scanner:
+    sys.exit('Install Gitleaks before committing.')
+subprocess.run([scanner,'git','--staged','--redact','--no-banner'],check=True)

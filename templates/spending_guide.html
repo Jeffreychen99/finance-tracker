@@ -1,0 +1,16 @@
+{% from 'ui.html' import donut,selection %}
+<link rel="stylesheet" href="{{asset_url('business_chart.css')}}"><link rel="stylesheet" href="{{asset_url('spending_chart.css')}}">
+<section class="card section" aria-labelledby="spending-guide"><h2 id="spending-guide">Spending guide {% if guide.current %}<span class="pill">Month so far</span>{% endif %}</h2>
+<div class="business-explorer spending-explorer" data-groups='{{guide.chart_groups|tojson}}' data-total="{{guide.chart_total}}">
+<div class="business-chart-side">{{donut('Spending by category')}}{% if not guide.chart_total %}<p>No spending recorded for this month.</p>{% endif %}</div>
+<div class="business-detail">{{selection()}}
+{% for r in guide.rows %}{% set color=guide.chart_groups[loop.index0].color %}<section class="business-panel" data-panel="{{loop.index0}}" {% if not loop.first %}hidden{% endif %} aria-label="{{r.name}} spending">
+<div class="spend-bar parent-exposure"><b>{{r.name}}</b><strong>${{'%.2f'|format(r.actual)}}</strong><div class="spend-track" role="img" aria-label="{{r.name}} spent {{'%.2f'|format(r.actual)}} of {{'%.2f'|format(r.target)}} budget"><div style="width:{{r.width}}%;background:{{'#b45309' if r.diff>0 else color}}"></div></div></div>
+<p class="budget-comparison">{% if guide.income %}Budget <b>${{'%.2f'|format(r.target)}}</b> · <b class="{{'over-budget' if r.diff>0 else ''}}">${{'%.2f'|format(r.diff|abs)}} {{'over' if r.diff>0 else 'remaining'}}</b><br><small>{{'%.1f'|format(r.actual_percent)}}% of income · {{r.percent}}% target</small>{% else %}Set income and targets in Monthly spending progress.{% endif %}</p>
+{% if r.children %}<div class="spending-subcategories"><h4>Breakdown</h4>{% for child in r.children %}<div class="spend-bar"><span>{{child.name}}</span><b>${{'%.2f'|format(child.value)}}</b><div class="spend-track"><div style="width:{{100*child.value/(r.actual+r.credit) if r.actual+r.credit>0 else 0}}%;background:{{color}};opacity:.5"></div></div></div>{% endfor %}</div>{% endif %}
+{% if r.credit %}<p class="reimbursement-note">Category reimbursements: <b>−${{'%.2f'|format(r.credit)}}</b>. Deducted from the category total above; not assigned to a subcategory.</p>{% endif %}
+<button type="button" class="category-toggle" aria-expanded="false" aria-controls="guide-detail-{{loop.index}}"><span class="chevron" aria-hidden="true">▶</span> {{r.name}} expenses</button><div id="guide-detail-{{loop.index}}" hidden><div class="category-expenses" data-category="{{r.name}}" data-month="{{month}}">Loading expenses…</div></div>
+</section>{% endfor %}</div>
+
+<small class="spending-chart-note">Donut: share of spending. Main bar: budget used. Breakdown bars: share of category expenses.{% if guide.total<guide.chart_total %} Net-credit categories are omitted from donut slices; their credits remain in the totals.{% endif %}</small>
+</div></section><script src="{{asset_url('business_chart.js')}}" defer></script>

@@ -1,0 +1,78 @@
+
+body{margin:0;background:#f6f7fb;color:#111827;font-family:system-ui,-apple-system,sans-serif}
+
+.w{max-width:1180px;margin:auto;padding:18px 20px 36px}
+header{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}
+
+.muted{color:#6b7280}
+h1{margin:0}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+
+
+.big{font-size:28px;font-weight:700;margin-top:6px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+
+th,td{padding:9px 7px;border-bottom:1px solid #e5e7eb;text-align:left}
+th{font-size:12px;color:#6b7280;text-transform:uppercase}
+.n{text-align:right}
+
+select{padding:9px;border:1px solid #e5e7eb;border-radius:9px;background:white}
+
+.pill{font-size:12px;background:#eef2ff;padding:3px 7px;border-radius:999px}
+
+@media(max-width:800px){.g{grid-template-columns:1fr 1fr}
+.two{grid-template-columns:1fr}
+}
+
+.category-toggle{border:0;background:none;color:#1d4ed8;padding:8px 0;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+.category-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+.chevron{display:inline-block;font-size:10px;transition:transform .15s}
+.category-toggle[aria-expanded="true"] .chevron{transform:rotate(90deg)}
+.expense-breakdown{padding:12px;background:#f8fafc;border-radius:8px}
+.expense-breakdown table{min-width:700px}
+
+
+.section>summary{font-size:21px;font-weight:650;cursor:pointer}
+.section>div{margin-top:18px}
+.sort-column{border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+.inline-edit select{max-width:180px;font-size:13px}
+button{cursor:pointer}
+input{padding:8px;max-width:230px}
+form{margin:6px 0}
+
+/* Monthly progress and category detail share the Spending overview. */
+.spending-overview-grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.spending-overview-grid>section{min-width:0;margin:0;padding:9px 12px}
+.spending-overview-grid #monthly-progress .g{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.spending-overview-grid #monthly-progress .posted-totals .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spending-overview-grid #monthly-progress .big{font-size:clamp(17px,2vw,25px)}
+.spending-overview-grid #monthly-progress [role=img]{margin-block:15px 8px!important}
+@media(min-width:1180px){
+ .spending-overview-grid{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}
+}
+
+#app-content.spending-shell #spending-overview>summary{display:none}
+.spending-overview-grid h2,#trends h2,#recurring h2{font-size:18px;margin:0 0 6px}
+.spending-overview-grid #monthly-progress>div{margin-top:4px}
+.spending-overview-grid .spending-explorer{margin-top:6px;gap:10px}
+.spending-overview-grid .spend-bar{padding-block:4px}
+.spending-overview-grid .spending-subcategories h4{margin-top:8px}
+.spending-caption{margin:0 0 8px;font-size:13px}
+.spending-trend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:6px}
+.spending-trend{display:grid;gap:4px;min-width:0;padding:7px 9px;background:#0a142b;border:1px solid #6179ae66}
+.spending-trend b{font-size:17px;font-variant-numeric:tabular-nums}
+#trends>details{margin-top:8px}
+#recurring>div>p{margin:4px 0 8px}
+#recurring>div>details{margin:5px 0}
+#spending-excluded th,#spending-excluded td{padding:6px 8px}
+#screen-screen-helper textarea{box-sizing:border-box;width:100%;min-height:88px}
+
+@media(max-width:700px){
+ .spending-overview-grid #monthly-progress p{margin-block:6px}
+ .spending-overview-grid #monthly-progress>div>details{margin-block:4px}
+ .spending-overview-grid #monthly-progress>div>details>summary{min-height:32px;padding-block:4px}
+ .spending-overview-grid .business-detail{grid-row:1}
+ .spending-overview-grid .business-chart-side{grid-row:2}
+}

@@ -1,0 +1,9 @@
+{% macro explain(metric,value,month='',currency='USD',account='',label='Show breakdown',class_name='') -%}
+<button type="button" class="explain-number {{class_name}}" data-explain="{{metric}}" data-month="{{month}}" data-currency="{{currency}}" data-account="{{account}}" aria-label="{{label}}" title="Click to see what contributes to this number">{{value}}</button>
+{%- endmacro %}
+{% macro donut(label) -%}
+<div class="business-donut"><svg viewBox="0 0 320 320" aria-label="{{label}}"></svg><div class="donut-center" aria-hidden="true"><b></b><span></span></div></div>
+{%- endmacro %}
+{% macro selection() -%}
+<div class="business-selection"><span class="selection-state">Hover to explore · click to pin</span><button type="button" class="unpin" hidden>Unpin</button></div>
+{%- endmacro %}

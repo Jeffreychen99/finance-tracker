@@ -1,0 +1,7 @@
+{% macro pie(chart,label,currency) -%}
+{% if chart.total %}
+<div class="allocation-pie" style="--allocation-slices:conic-gradient({{chart.stops}})" aria-hidden="true">
+<div><b>{{'{:,.0f}'.format(chart.total)}} {{currency}}</b><span>{{label}}</span></div>
+</div>
+{% endif %}
+{%- endmacro %}

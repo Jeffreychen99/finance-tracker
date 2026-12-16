@@ -1,0 +1,21 @@
+#!/usr/bin/env python3
+import shutil
+import subprocess
+import sys
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args]).decode().strip()
+
+
+scanner = shutil.which('gitleaks') or shutil.which(git('rev-parse', '--git-path', 'gitleaks'))
+if not scanner:
+    sys.exit('Install Gitleaks before pushing.')
+root = git('config', '--get', 'privacy.publicRoot')
+for line in sys.stdin:
+    _, tip, _, _ = line.split()
+    if not tip.strip('0'):
+        continue
+    if git('rev-list', '--max-parents=0', tip).splitlines() != [root]:
+        sys.exit('Blocked a push containing unreviewed history.')
+    subprocess.run([scanner, 'git', '--redact', '--no-banner', '--log-opts='+tip], check=True)

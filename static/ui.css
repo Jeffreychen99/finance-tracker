@@ -1,0 +1,1599 @@
+/* Shared semantic UI primitives; page files own only their specific layout. */
+[hidden]{display:none!important}.positive{color:#15803d}.negative{color:#b91c1c}
+.card{background:white;border:1px solid #e5e7eb;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.card .card{box-shadow:none;border-radius:8px;padding:12px}.card .card>summary{font-size:17px}
+.scroll{overflow-x:auto}.n{text-align:right}.number-detail{display:block;color:#64748b;font-size:12px;margin-top:4px}
+html body .explain-number{display:inline;padding:0;margin:0;min-height:0;border:0;border-radius:2px;background:transparent;box-shadow:none;color:inherit;font:inherit;text-align:inherit;text-decoration:underline dotted #94a3b8;text-underline-offset:5px}
+html body .explain-number:hover{background:#eff6ff;color:#1d4ed8}
+.number-dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-height:85vh;border:1px solid #cbd5e1;border-radius:14px;padding:24px;color:#172033}
+.number-dialog::backdrop{background:#0f172a66}.number-dialog h2{margin:0 70px 10px 0;font-size:22px}.number-total{font-size:26px;font-weight:700}.number-dialog table{width:100%;border-collapse:collapse}.number-dialog th,.number-dialog td{padding:10px 4px;border-bottom:1px solid #e2e8f0}.number-dialog td.n{white-space:nowrap}.number-dialog .dialog-close{float:right}.number-dialog p{line-height:1.5}
+
+/* A consistent, compact rhythm across all three tabs. */
+.card{--section-gap:12px}
+.card>summary{line-height:1.35}
+.card>div{margin-top:var(--section-gap)}
+.card h3{margin:12px 0 8px;line-height:1.3}
+.card h4{margin:10px 0 6px}
+.card p{margin:8px 0;line-height:1.45}
+.card ul{margin-top:8px;margin-bottom:8px}
+.card table{font-variant-numeric:tabular-nums}
+.card>div>:last-child{margin-bottom:0}
+@media(max-width:600px){.card{padding:14px 12px;border-radius:10px}}
+/* Shared Home Hub theme: Melee-inspired surfaces, type and interaction states. */
+:root{color-scheme:dark;--hub-bg:#05091b;--hub-panel:#0b1230;--hub-inset:#060b20;--hub-line:#4b59b0;--hub-muted:#adb7d7;--hub-text:#f1efdf;--hub-gold:#d8ac42;--hub-yellow:#ffda16;--hub-display:'Arial Narrow','Avenir Next Condensed',Impact,sans-serif;--paper:var(--hub-bg);--white:var(--hub-panel);--ink:var(--hub-text);--muted:var(--hub-muted);--line:#303d70;--green:var(--hub-yellow);--deep:#0b1230;--accent:#7b8be8}
+html{min-height:100%;background:var(--hub-bg);scrollbar-color:#485797 #080e24}
+html body{isolation:isolate;min-height:100vh;background:radial-gradient(ellipse at 80% 20%,#23387355,transparent 55%),var(--hub-bg);color:var(--hub-text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px}
+body::before{content:'';position:fixed;inset:-15% -10%;z-index:-2;pointer-events:none;background-image:repeating-linear-gradient(0deg,transparent 0 37px,#6678bd24 38px 39px),repeating-linear-gradient(90deg,transparent 0 37px,#6678bd24 38px 39px);transform:perspective(850px) rotateY(-12deg) rotateZ(-7deg) scale(1.12);mask-image:linear-gradient(#000b,#0006)}
+body::after{content:'';position:fixed;inset:8% -12% 16% 30%;border:1px solid #6574ce32;border-radius:48%;box-shadow:0 0 35px #6070ff12,inset 0 0 35px #6070ff12;transform:rotate(-30deg);z-index:-1;pointer-events:none}
+html body h1{font-family:var(--hub-display);font-style:italic;font-weight:800;letter-spacing:.01em;color:var(--hub-text);font-size:clamp(32px,5vw,52px)}
+html body h2,html body h3{color:var(--hub-text)}
+html body a{color:#e8c665}html body a:hover{color:#ffe56c}
+html body p,html body label,html body small{color:var(--hub-muted)}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=submit]):not([type=button]),html body textarea,html body select{background:var(--hub-inset);color:var(--hub-text);border:1px solid #485588;border-radius:5px;font-size:16px;min-height:44px;accent-color:var(--hub-yellow)}
+html body input::placeholder,html body textarea::placeholder{color:#8f9abd}
+html body button,html body .button,html body input[type=submit],html body input[type=button]{background:#111b40;color:var(--hub-text);border:1px solid #6171c0;border-radius:5px;min-height:44px;padding:10px 16px;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:inset 0 1px #93a1ee22;cursor:pointer}
+html body button:hover:not(:disabled),html body .button:hover,html body input[type=submit]:hover:not(:disabled){background:#22305b;color:#ffe269;border-color:#d8ac42;filter:none}
+html body button:disabled{opacity:.45;cursor:not-allowed}
+html body :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:2px solid var(--hub-yellow);outline-offset:4px}
+html body .app-screen[data-pointer-focused]:focus{outline:none}
+html body input[type=checkbox],html body input[type=radio]{accent-color:var(--hub-yellow)}
+html body summary{color:var(--hub-text)}
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column,.number-dialog){background:linear-gradient(120deg,#101a3b,#080e26);border:1px solid var(--hub-line);border-radius:8px;box-shadow:inset 0 0 0 3px #5260ac14;color:var(--hub-text)}
+html body :is(.pill,.tag,.small-pill){background:#111b3d;border:1px solid #485588;color:var(--hub-muted);border-radius:4px}
+html body :is(.muted,.number-detail,.finance-note,.finance-row small,.section-title>span,.job time){color:var(--hub-muted)}
+html body :is(th,td,.finance-row,.job){border-color:#303d70}
+html body :is(.error,#error,#chat-error,#eo-error,.negative,.finance-negative){color:#ffaea3}
+html body .positive{color:#9ce6bb}
+html body pre{background:#050a1b;color:#c2cbe6;border:1px solid #303d70;border-radius:4px}
+html body .empty{border-color:#485588;color:var(--hub-muted)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Moving wireframe backdrop, shared across app screens. */
+html body{height:100dvh;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 70% 20%,#1a367650,transparent 65%),#030718}
+body::before{inset:-55%;background-image:repeating-linear-gradient(0deg,transparent 0 47px,#718bd740 48px 49px),repeating-linear-gradient(90deg,transparent 0 47px,#718bd740 48px 49px);mask-image:radial-gradient(ellipse,#000c,#0003 70%);animation:hub-grid-drift 48s linear infinite}
+body::after{inset:-15% -25% -25% 5%;border:2px solid #8d9ff14d;border-radius:50%;box-shadow:0 0 0 65px #5869ca0a,0 0 0 130px #5869ca12,inset 0 0 90px #576df01c;animation:hub-orbit 32s ease-in-out infinite alternate}
+@keyframes hub-grid-drift{from{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(0,0,0)}to{transform:perspective(950px) rotateX(14deg) rotateY(-18deg) rotateZ(-12deg) translate3d(98px,98px,0)}}
+@keyframes hub-orbit{from{transform:rotate(-35deg) scale(.95)}to{transform:rotate(30deg) scale(1.1)}}
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column){background:linear-gradient(125deg,#12224d99,#060d2280);backdrop-filter:blur(5px)}
+html body [hidden]{display:none!important}
+html body main{min-height:0}
+.screen-host{display:flex!important;flex-direction:column;min-height:0;flex:1;overflow:hidden;gap:10px}
+.screen-stack{flex:1;min-height:0;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.app-screen{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px;outline-offset:-3px!important}
+.screen-nav{display:flex;flex:none;gap:6px;padding:8px 0 max(8px,env(safe-area-inset-bottom));border-top:1px solid #6176bb70;z-index:5}
+html body .screen-nav button{flex:1;min-width:0;padding:9px 8px;min-height:44px;border-radius:3px;background:#0b1731b8;font-size:13px;box-shadow:none}
+html body .screen-nav button[aria-current=page]{background:#cfae4070;border-color:#ffe184;color:#fff4ba;box-shadow:inset 0 -3px #ffdc70}
+.screen-heading{flex:none}.screen-next{margin-top:12px}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+@media(max-height:550px){html body h1{font-size:28px}html body .screen-nav{padding:3px 0}html body .screen-heading{margin:0}}
+/* The reference uses a dim gray-blue grid and diagonal blue light, not bright purple or warm glass. */
+:root{--hub-bg:#020514;--hub-gold:#bd8e24;--hub-yellow:#ffce00;--hub-text:#d0d2de;--hub-line:#394d99}
+html body{background:repeating-linear-gradient(154deg,transparent 0 22px,#142e7630 24px 27px,transparent 30px 48px),radial-gradient(ellipse at 20% 40%,#08184a80,transparent 65%),#020514}
+body::before{background-image:repeating-linear-gradient(0deg,transparent 0 43px,#7180913b 44px 46px),repeating-linear-gradient(90deg,transparent 0 43px,#7180913b 44px 46px);mask-image:linear-gradient(#000c,#000a);animation:hub-reference-grid 55s linear infinite}
+body::after{border-color:#6c72a23b;box-shadow:0 0 28px #6668bf30,inset 0 0 24px #6468aa20;opacity:.6}
+@keyframes hub-reference-grid{from{transform:perspective(1200px) rotateY(8deg) rotateZ(-2deg) translate3d(0,0,0)}to{transform:perspective(1200px) rotateY(8deg) rotateZ(-2deg) translate3d(92px,46px,0)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}}
+
+/* Live Melee reference: moving light paths behind a separate wireframe plane. */
+html body{background:#020514}
+body::before{inset:-35%;mask-image:none;opacity:.7;animation:hub-wire-camera 18s ease-in-out infinite alternate;will-change:transform}
+body::after{inset:-35%;border:0;border-radius:0;opacity:.85;box-shadow:none;background:radial-gradient(ellipse at 63% 60%,transparent 0 27%,#7b80e044 27.3%,transparent 28%,transparent 33%,#6479d54d 33.3%,transparent 34%),repeating-linear-gradient(153deg,transparent 0 25px,#254eb63d 27px,#12276328 30px,transparent 34px 67px),radial-gradient(ellipse at 75% 40%,#194aa34a,transparent 50%);animation:hub-light-stream 9s ease-in-out infinite alternate;will-change:transform;background-size:100% 100%,100% 100%,100% 100%}
+@keyframes hub-wire-camera{from{transform:perspective(950px) rotateY(-9deg) rotateX(4deg) rotateZ(-3deg) translate3d(-32px,-20px,0)}to{transform:perspective(950px) rotateY(10deg) rotateX(-5deg) rotateZ(3deg) translate3d(35px,26px,0)}}
+@keyframes hub-light-stream{0%{transform:translate3d(-5%,4%,0) rotate(-8deg) scale(1.03);filter:hue-rotate(0deg)}50%{transform:translate3d(3%,-3%,0) rotate(3deg) scale(1.12)}100%{transform:translate3d(7%,-6%,0) rotate(12deg) scale(1.02);filter:hue-rotate(15deg)}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important;will-change:auto}}
+
+/* Keep transformed decorative planes from extending the document viewport. */
+html{overflow:hidden}
+
+/* Flat lettering throughout; light belongs to the surrounding artwork. */
+html body,html body *{text-shadow:none!important}
+
+/* Shared return affordance. */
+html body :is(a.brand,.app-tabs a.hub-return,.codex-toolbar a) {
+  display:inline-flex;align-items:center;min-height:44px;padding:4px 10px;
+  border:1px solid #6f82c878;border-radius:5px;background:#101c3db3;
+  font-weight:850;color:#ecedfb;text-decoration:none;
+}
+html body :is(a.brand,.app-tabs a.hub-return,.codex-toolbar a):hover {
+  border-color:#d4b33c;color:#ffdd63;
+}
+/* Finance adapter: keep scope, numbers, chart colors and controls intact. */
+html body #app-content{background:transparent;color:var(--hub-text)}
+html body #app-content :is(.card,.number-dialog){background:#0b1430;border-color:#4b59b0;border-radius:7px;box-shadow:inset 0 0 0 3px #5260ac14}
+html body .card .card{background:#080f26}
+html body :is(.muted,small,th,.number-detail,.cash-total,.cash-aside,.business-selection,.exposure-reason,.spending-chart-note,.reimbursement-note,.mover-sector){color:#b2bddb}
+html body .pill{background:#1b2850;color:#dce2f6;border-radius:4px}
+html body .expense-breakdown{background:#080f26;border:1px solid #303d70}
+html body :is(.bar,.spend-track){background:#273459}
+html body :is(.positive,.account-cash,.cash-key){color:#94e0b3}
+html body :is(.negative,.error){color:#ffb3a9}
+html body :is(.over-budget,.warning){color:#f5d483}
+html body .warning{background:#2d2630;border:1px solid #a48b4e}
+html body .asset-key{color:#9cacff}
+html body .number-dialog{background:#0b1430;color:#f1efdf;border:2px solid #6171b7}
+html body .number-dialog::backdrop{background:#020615c9}
+html body .explain-number{background:transparent;border:0;color:inherit;box-shadow:none;min-height:0;padding:0}
+html body .explain-number:hover{background:#22305b;color:#ffe269}
+html body .category-toggle,html body .sort-column{background:transparent;color:#dfc66d;border-color:transparent;box-shadow:none}
+html body :is(.business-donut,.portfolio-chart) text{fill:#c5cdec}
+html body [style*="background:white"]{background:#0b1430!important;border-color:#4b59b0!important;color:#f1efdf}
+html body [style*="color:#64748b"]{color:#b2bddb!important}
+html body [style*="background:#e5e7eb"],html body [style*="background:#e2e8f0"]{background:#273459!important}
+html body .number-dialog th,html body .number-dialog td{border-color:#303d70}
+@media(max-width:600px){html body .app-tabs a{padding:12px 10px;font-size:14px}html body .card{padding:14px 12px}html body .app-tabs .hub-return{flex-basis:100%;padding:5px 10px;border:0}}
+html body button:not(.explain-number),html body input[type=submit],html body input[type=button]{background:#111b40;border-color:#6171c0;color:#eef0df;border-radius:5px;min-height:44px}
+html body button:not(.explain-number):hover:not(:disabled){background:#22305b;color:#ffe269;border-color:#d8ac42}
+html body #by-account .account-name-editor>button{color:#d9c878;background:transparent;box-shadow:none;border-color:transparent}
+html body .mover-row .mover-sector,html body .news-point summary .news-change{color:#b2bddb}
+html body :is(.business-explorer,.business-donut) text{fill:#c5cdec}
+html body .g{grid-template-columns:repeat(4,minmax(0,1fr))}html body .g>.card{min-width:0;box-sizing:border-box}html body .big{overflow-wrap:anywhere}
+@media(max-width:800px){html body .g{grid-template-columns:repeat(2,minmax(0,1fr))}html body .g .big{font-size:24px}}
+@media(max-width:360px){html body .g{grid-template-columns:1fr}}
+html body select{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){html body #app-content table{display:block;max-width:100%;overflow-x:auto}html body #app-content header{flex-wrap:wrap;gap:12px}}
+/* Keep financial sections in focused screens with local list scrolling. */
+html body .finance-screen-host .app-screen>details{margin:0}
+html body .finance-screen-host .app-screen>details>summary{pointer-events:none;font-size:20px;list-style:none}
+html body .finance-screen-host .app-screen>details>summary::-webkit-details-marker{display:none}
+html body .finance-screen-host .app-screen>h1{font-size:27px;margin:0 0 10px}
+html body .finance-screen-host .app-screen>header{padding:0;background:transparent;border:0;margin:0 0 10px}
+html body .finance-screen-host .app-screen>header h1{font-size:27px;margin:0}
+html body .finance-screen-host .app-screen>form{margin:0 0 10px}
+html body #app-content .card{background:#0b173699}
+html body #app-content .card .card{background:#09132980}
+@media(max-width:600px){html body .finance-screen-host .app-screen>details{padding:12px}html body .section-picker{gap:8px}}
+
+/* Short section labels reserve the circular end of native menu controls. */
+html body #app-content .investment-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body #app-content .investment-heading h1{font-size:25px;margin:0}
+
+html body #app-content #screen-screen-overview>#overview>summary{display:none}
+html body #app-content #overview>div{margin-top:12px}
+html body #app-content #quote-status{display:block;font-size:12px;margin-bottom:12px}
+html body #app-content .portfolio-chart .chart-tip{font-size:12px;font-weight:400}
+html body #app-content .chart-method,html body #app-content .value-scope{color:#b2bddb}
+@media(max-width:600px){
+ html body #app-content .investment-heading{flex-wrap:nowrap}
+ html body #app-content .investment-heading h1{font-size:23px}
+ html body #app-content .account-line{flex-wrap:wrap;gap:2px}
+ html body #app-content .account-line>.account-name-editor{flex-basis:100%}
+ html body #app-content .account-amounts{justify-content:space-between;width:100%}
+}
+
+
+html body #app-content #monthly-progress>div{margin-top:14px}
+html body #app-content #monthly-progress .g{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+html body #app-content #monthly-progress>div>details{margin:10px 0}
+html body #app-content #monthly-progress>div>details>summary{font-size:14px}
+html body #app-content #overview .portfolio-chart svg{max-height:130px}
+html body #app-content #overview .portfolio-chart+.portfolio-chart{margin-top:8px;padding-top:8px}
+html body #app-content #overview .warning{font-size:12px;padding:8px;margin:8px 0 0}
+html body #app-content #overview .value-scope{margin-top:8px}
+@media(max-width:600px){html body #app-content #overview .warning{font-size:11px;padding:5px;margin-top:4px}html body #app-content #overview .value-scope{margin-top:4px}}
+
+/* Summary numbers are indivisible; reduce type before splitting a currency value. */
+html body #app-content .finance-body .big{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+html body #app-content .spending-overview-grid #monthly-progress .big{font-size:clamp(18px,1.7vw,23px)}
+html body #app-content .spending-overview-grid #monthly-progress .g{gap:8px}
+html body #app-content .spending-overview-grid #monthly-progress>div{margin-top:4px}
+html body #app-content .spending-overview-grid #monthly-progress>div>details{margin:6px 0}
+
+@media(max-width:360px){html body #app-content .spending-overview-grid #monthly-progress .big{font-size:17px}}
+
+/* Stocks fills a finance subject slot; shell and navigation stay shared. */
+html body #app-content .stock-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;padding:16px!important;margin:0;background:#04091bdb!important}
+html body #app-content .stock-workspace>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #app-content #stock-result{min-height:0;flex:1}
+/* Stock detail fills its subject: summary above chart/accounts, no document scroll. */
+html body #app-content .stock-workspace:has(.stock-detail-grid){overflow:hidden}
+html body #app-content #stock-result:has(.stock-detail-grid){display:flex;flex-direction:column;gap:12px;overflow:hidden}
+html body #app-content .stock-detail-heading{display:flex;gap:24px;align-items:center;flex:none;min-width:0}
+html body #app-content .stock-summary-heading{flex:0 1 300px;min-width:0}
+html body #app-content .stock-summary-heading h3{font-size:26px;margin:0 0 4px}
+html body #app-content .stock-summary-heading h3>span{font:18px MeleeSIS,sans-serif;color:var(--hub-muted);margin-left:12px}
+html body #app-content .stock-summary-heading p{margin:0;font-size:13px}
+html body #app-content .stock-price-line{display:flex;gap:24px;align-items:center;margin:0;flex:none}
+html body #app-content .stock-price-line .big{font:36px MeleeMenu,sans-serif}
+html body #app-content .stock-price-line .muted{font-size:13px}
+html body #app-content .stock-change{font:24px MeleeMenu,sans-serif}
+html body #app-content :is(.stock-position-metrics,.stock-market-facts){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px;margin:0;padding:10px 0;border-block:1px solid #8198bb60;flex:none}
+html body #app-content :is(.stock-position-metrics,.stock-market-facts) dt{font:14px MeleeSIS,sans-serif;color:var(--hub-muted)}
+html body #app-content .stock-position-metrics dd{font:26px MeleeMenu,sans-serif;margin:3px 0 0}
+html body #app-content .stock-market-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+html body #app-content .stock-market-facts dd{font:18px MeleeSIS,sans-serif;margin:4px 0 0}
+html body #app-content .stock-detail-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:24px;overflow:hidden}
+html body #app-content .stock-detail-sidebar{min-height:0;overflow:auto;padding-right:4px}
+html body #app-content .stock-detail-sidebar>h3{font-size:20px;margin:0 0 8px}
+html body #app-content .stock-accounts table{width:100%;border-collapse:collapse;font-size:16px}
+html body #app-content .stock-accounts :is(td,th){padding:8px 4px;border-bottom:1px solid #8198bb60;text-align:right}
+html body #app-content .stock-accounts :is(td,th):first-child{text-align:left}
+html body #app-content .stock-accounts small{display:block;font-size:11px}
+html body #app-content .stock-accounts .stock-account-shares{display:none}
+html body #app-content .stock-method{font-size:13px;margin-top:12px;color:var(--hub-muted)}
+html body #app-content .stock-detail-sidebar>p{font-size:12px}
+html body #app-content .stock-chart-panel{display:flex;flex-direction:column;min-height:0;min-width:0}
+html body #app-content .stock-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body #app-content .stock-chart-toolbar h3{font-size:20px;margin:0}
+html body #app-content .stock-chart-ranges{display:flex;gap:4px}
+html body #app-content .stock-chart-ranges>.hub-utility-tool{min-width:38px;min-height:40px;padding:6px 8px;font-size:15px}
+html body #app-content .stock-chart-inspection{display:flex;justify-content:space-between;gap:8px;min-height:28px;align-items:center;font:14px system-ui,sans-serif;flex-wrap:wrap}
+html body #app-content .stock-chart-status{font-size:12px;color:var(--hub-muted)}
+html body #app-content .stock-price-chart{display:block;width:100%;flex:1;min-height:120px;touch-action:pan-y;outline-offset:-2px}
+html body #app-content .stock-price-chart text{fill:#c5cdec;font:13px system-ui,sans-serif}
+html body #app-content .stock-chart-line{fill:none;stroke:#79a9fc;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+html body #app-content .stock-chart-grid{fill:none;stroke:#8198bb35;stroke-width:1}
+html body #app-content .stock-chart-crosshair{stroke:#dfc85d;stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
+html body #app-content .stock-chart-dot{fill:#ffd000;stroke:#08112a;stroke-width:2;pointer-events:none}
+html body #app-content .stock-detail-views{display:none}
+html body #app-content .stock-desktop-facts{flex:1;min-width:220px}
+html body #app-content .stock-desktop-facts>.stock-market-facts{padding:0;margin:0;border:0;gap:8px 20px}
+html body #app-content .stock-mobile-facts{display:none}
+@media(max-width:900px){
+ html body #app-content .stock-workspace{padding:10px!important}
+ html body #app-content #stock-result:has(.stock-detail-grid){gap:8px}
+ html body #app-content .stock-desktop-facts{display:none}
+ html body #app-content .stock-mobile-facts{display:block}
+ html body #app-content .stock-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ html body #app-content .stock-summary-heading{grid-column:1}
+ html body #app-content .stock-summary-heading h3{font-size:23px}
+ html body #app-content .stock-summary-heading h3>span{display:block;margin:2px 0 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #app-content .stock-summary-heading p{font-size:11px}
+ html body #app-content .stock-detail-heading>a{grid-column:2;grid-row:1;font-size:14px;padding:8px 10px}
+ html body #app-content .stock-price-line{grid-column:1/-1;gap:20px}
+ html body #app-content .stock-price-line .big{font-size:30px}
+ html body #app-content .stock-change{font-size:22px}
+ html body #app-content .stock-position-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0;gap:6px 14px}
+ html body #app-content .stock-position-metrics dt{font-size:12px}
+ html body #app-content .stock-position-metrics dd{font-size:20px}
+ html body #app-content .stock-detail-views{display:flex;gap:8px;flex:none}
+ html body #app-content .stock-detail-views>button{flex:1;min-height:36px;font-size:15px;padding:6px 10px}
+ html body #app-content .stock-detail-grid{display:flex;gap:0}
+ html body #app-content .stock-detail-grid>.stock-chart-panel,html body #app-content .stock-detail-grid>.stock-detail-sidebar{flex:1;min-width:0}
+ html body #app-content .stock-detail-grid[data-stock-view=chart]>.stock-detail-sidebar,html body #app-content .stock-detail-grid[data-stock-view=accounts]>.stock-chart-panel{display:none}
+ html body #app-content .stock-chart-toolbar{gap:4px}
+ html body #app-content .stock-chart-toolbar h3{display:none}
+ html body #app-content .stock-chart-ranges{width:100%}
+ html body #app-content .stock-chart-ranges>.hub-utility-tool{flex:1;min-width:0;padding:6px 4px;font-size:14px;min-height:36px}
+ html body #app-content .stock-chart-inspection{font-size:12px;gap:2px}
+ html body #app-content .stock-chart-status{font-size:11px}
+ html body #app-content .stock-accounts table{display:table;table-layout:fixed;font-size:13px}
+ html body #app-content .stock-accounts :is(td,th){padding:8px 3px}
+ html body #app-content .stock-accounts :is(th,td):nth-child(2){display:none}
+ html body #app-content .stock-accounts th:first-child{width:38%}
+ html body #app-content .stock-accounts th:nth-child(3),html body #app-content .stock-accounts th:nth-child(4){width:31%}
+ html body #app-content .stock-accounts .stock-account-shares{display:block}
+ html body #app-content .stock-accounts small{font-size:10px}
+}
+
+/* Stock directory reuses the Finance content slot; only its records scroll. */
+/* The table viewport owns scrolling; its padding cannot expose rows above its header. */
+html body #app-content .stock-workspace:has(.stock-position-list){overflow:hidden}
+html body #app-content #stock-result:has(.stock-position-list){display:flex;flex-direction:column;min-height:0}
+html body #app-content .stock-position-list{display:flex;flex-direction:column;flex:1;min-height:0}
+html body #app-content .finance-table-scroll{flex:1;min-height:0;overflow:auto;isolation:isolate;scrollbar-gutter:stable;overscroll-behavior:contain}
+html body #app-content .finance-table-scroll>table{border-collapse:separate;border-spacing:0;margin:0}
+html body #app-content .finance-table-scroll>table>thead>tr>th{position:sticky;top:0;z-index:2;background:#090f22;box-shadow:0 1px 0 #8198bb60}
+html body #app-content .stock-position-list>.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+html body #app-content .stock-position-list h3{margin:0;font-size:24px}
+html body #app-content #stock-positions{width:100%;border-collapse:separate;border-spacing:0;font:18px MeleeSIS,sans-serif}
+html body #app-content #stock-positions :is(th,td){padding:12px 14px;border-bottom:1px solid #8198bb60;text-align:right}
+html body #app-content #stock-positions th{color:var(--hub-muted);font-weight:normal}
+html body #app-content #stock-positions :is(th,td):first-child{text-align:left;width:65%}
+html body #app-content #stock-positions a{display:flex;gap:18px;align-items:baseline;text-decoration:none;min-height:24px}
+html body #app-content #stock-positions a strong{min-width:6ch;color:var(--hub-gold,#ffd000)}
+html body #app-content #stock-positions a span{color:var(--hub-text,#d5daea)}
+html body #app-content #stock-positions tr:hover{background:#8198bb15}
+html body #app-content #stock-positions small{font-size:12px}
+@media(max-width:700px){
+ html body #app-content #stock-positions{display:table;font-size:15px}
+ html body #app-content #stock-positions :is(th,td){padding:10px 5px}
+ html body #app-content #stock-positions a{display:block}
+ html body #app-content #stock-positions a span{display:block;font-size:13px;margin-top:3px}
+ html body #app-content #stock-positions :is(th,td):first-child{width:auto}
+}
+/* Shared control family, adapted from the approved continuous main-menu silhouette. */
+:root{--hub-control-yellow:#ffca00;--hub-control-amber:#cb9732}
+@supports(color:color(display-p3 1 .792157 0)){:root{--hub-control-yellow:color(display-p3 1 .792157 0)}}
+html body .hub-control:not(.hub-compact){position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;text-align:center;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;clip-path:none!important;min-height:46px;min-width:108px;padding:10px 38px 10px 25px;color:var(--hub-control-amber)!important;font:italic 700 20px/1.15 'Arial Narrow','Avenir Next Condensed',sans-serif;letter-spacing:-.025em;text-decoration:none;paint-order:stroke fill;-webkit-text-stroke:.65px #03050b80;filter:none!important;vertical-align:middle;white-space:nowrap}
+html body .hub-control-art{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;-webkit-text-stroke:0;stroke:none}
+.hc-surface{fill:#020613b8}.hc-fill{fill:transparent}
+.hc-rim{fill:var(--hc-idle);stroke:none}
+.hc-aura{fill:#99752b;opacity:.65;filter:blur(2.5px) drop-shadow(0 0 4px #99752b99) drop-shadow(0 0 8px #99752b2e)}
+.hc-halo{fill:none;stroke:#cce889;stroke-width:7;opacity:0;filter:blur(1px) drop-shadow(0 0 3px #cde68ecc)}
+.hc-glint{fill:none;stroke:var(--hub-control-yellow);stroke-width:1;stroke-dasharray:55 650;opacity:.5;animation:hc-glint 4s linear infinite}
+.hc-waves{opacity:0}.hc-waves circle{fill:none;stroke:#718ddd;stroke-width:1.2;opacity:0;filter:blur(.65px) drop-shadow(0 0 2px #526be2);transform-origin:0 0}
+html body .hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible){color:#050500!important;-webkit-text-stroke:.25px #08090066}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-fill{fill:var(--hub-control-yellow);stroke:var(--hub-control-yellow);stroke-width:5;stroke-linejoin:round}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-rim{fill:var(--hub-control-yellow)}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true],:hover:not(:disabled),:focus-visible) .hc-aura{fill:var(--hub-control-yellow);filter:blur(2.5px) drop-shadow(0 0 5px var(--hub-control-yellow));opacity:.85}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-halo{opacity:.7}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves{opacity:1}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves circle{animation:hc-wave 2.4s linear infinite}
+.hub-control:is([aria-current=page],[aria-current=true],[aria-selected=true],[aria-pressed=true],[aria-expanded=true]) .hc-waves circle:nth-child(2){animation-delay:.24s}
+html body .hub-control.hub-danger{--hub-control-amber:#ef9293;--hub-control-yellow:#e46e73}
+.hub-danger .hc-rim{fill:#a94c54}.hub-danger .hc-aura{fill:#a94c54;filter:blur(2.5px) drop-shadow(0 0 4px #a94c5499)}
+html body .hub-control:disabled{opacity:.4;cursor:not-allowed}
+html body .hub-control.hub-compact{font:italic 700 17px/1.2 'Arial Narrow','Avenir Next Condensed',sans-serif;color:var(--hub-control-amber);background:#020613b8;border-color:#99752b88;border-radius:50%;min-width:44px;min-height:44px;padding:6px}
+html body :is(h1,h2,h3,.project-title){font-family:'Arial Narrow','Avenir Next Condensed',sans-serif;font-style:italic;letter-spacing:-.025em}
+html body .screen-nav{gap:10px;border-top-color:#6176bb40}
+html body .screen-nav>.hub-control{min-width:0;font-size:21px}
+html body .app-tabs{gap:6px}
+html body .app-tabs>.hub-control{display:inline-flex;align-items:center;justify-content:center;min-width:168px;padding-inline:28px 48px;box-sizing:border-box}
+@keyframes hc-glint{from{stroke-dashoffset:705}to{stroke-dashoffset:0}}
+@keyframes hc-wave{0%{transform:scale(2.15);opacity:0}7%{transform:scale(1.95);opacity:.2}27%{transform:scale(1.35);opacity:.48}38%,100%{transform:scale(1);opacity:0}}
+@media(max-width:700px){
+ html body .hub-control:not(.hub-compact){font-size:18px;min-height:46px;padding:9px 29px 9px 20px;min-width:96px}
+ html body .screen-nav{gap:4px}
+ html body .screen-nav>.hub-control{font-size:18px;min-width:0;padding-inline:15px 25px}
+ html body .app-tabs{gap:2px;flex-wrap:wrap}
+ html body .app-tabs>.hub-control{font-size:17px;min-width:0;padding-inline:17px 28px}
+}
+@media(prefers-reduced-motion:reduce){.hc-glint,.hc-waves circle{animation:none!important}.hc-waves{display:none}}
+
+/* Keep labels clear of the cap, including long finance section names. */
+html body .screen-nav>.hub-control:not(.hub-compact){white-space:normal;overflow-wrap:break-word;text-align:center;line-height:1.05}
+html body.endless-page .eo-watch-sidebar .eo-stop-row .hub-control{font-size:19px;padding:10px 36px 10px 24px;min-height:46px}
+@media(min-width:1100px){
+ html body .finance-screen-host>.screen-nav>.hub-control{min-height:58px;font-size:20px;padding:9px 35px 9px 24px;text-align:center}
+}
+
+html body .hub-control:not(.hub-compact){font-style:normal}
+.hub-control-label{display:inline-block;min-width:0;max-width:100%;transform:skewX(-7deg);text-shadow:0 0 .7px #0008}
+html body .session-row.hub-control{font-size:18px;min-height:44px;padding:9px 34px 9px 23px;white-space:normal;line-height:1.05;text-align:center}
+html body .upload-label.hub-control{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+html body #find.hub-control>span[aria-hidden],html body #save.hub-control>span[aria-hidden],html body .upload-label.hub-control>span[aria-hidden]{display:none}
+
+@media(max-width:600px){
+ html body .app-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 7px;padding:14px 10px 6px!important}
+ html body .app-tabs>a.hub-control{width:auto;min-height:46px;flex-basis:auto;font-size:18px}
+}
+
+.melee-background{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html body.melee-background-ready{background:#000019!important}
+body.melee-background-ready::before,body.melee-background-ready::after{display:none!important}
+
+/* Clocked source tracks replace independent CSS loops without restarting on focus. */
+body.melee-motion-ready .selection-ripple,body.melee-motion-ready .hc-waves circle{animation:none!important}
+body.melee-motion-ready image.selection-ripple,body.melee-motion-ready .hc-wave-image{filter:none;transform-origin:0 0;pointer-events:none}
+body.melee-motion-ready .menu-preview.changing .preview-pane{animation:none}
+html body.melee-motion-ready[data-active-view=home] main{transform:var(--menu-camera,none);transition:none}
+@media(prefers-reduced-motion:reduce){body.melee-motion-ready .selection-ripples,body.melee-motion-ready .hc-waves{display:none!important}html body.melee-motion-ready[data-active-view=home] main{transform:none}}
+
+/* Original mesh/material sprites replace the traced fallback once decoded. */
+.native-button-art{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.melee-native-controls .native-button-art{display:block}
+.melee-native-controls .feature-card.native-art-ready>.melee-button-art,.melee-native-controls .hub-control.native-art-ready>.hub-control-art{visibility:hidden}
+.melee-native-controls .hub-danger>.native-button-art{filter:hue-rotate(310deg) saturate(.55)}
+@font-face{font-family:MeleeMenu;src:url("melee-assets/menu-lettering.ttf") format("truetype");font-weight:100 900;font-display:swap}
+@font-face{font-family:MeleeSIS;src:url("melee-assets/sis-lettering.ttf") format("truetype");font-weight:100 900;font-display:swap}
+html body,html body input,html body textarea,html body select{font-family:MeleeSIS,Arial,sans-serif;font-synthesis:none}
+html body :is(h1,h2,h3,.brand,.hub-control-label,.menu-description,.menu-preview a){font-family:MeleeMenu,MeleeSIS,Arial,sans-serif;font-synthesis:none}
+html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{font-family:MeleeMenu,MeleeSIS,Arial,sans-serif;font-weight:400;letter-spacing:0;transform:translateY(-2%) skewX(-7deg) scaleX(.92)}
+html body .menu-initial{font-size:1em}
+.melee-native-frame .melee-frame,.melee-native-frame .preview-frame,.melee-native-frame .preview-orbits,.melee-native-frame .preview-art,.melee-native-frame .preview-vertical{visibility:hidden}
+html body.melee-native-frame .preview-pane{background:none;border:0;box-shadow:none;transform:none}
+.melee-native-controls .feature-card h2{position:relative;z-index:1}
+
+html body[data-active-view=home] .intro h1{font-family:MeleeMenu,MeleeSIS,sans-serif;font-weight:400;font-style:normal;transform:skewX(-12deg);letter-spacing:0;text-shadow:none}
+html body.melee-native-frame .menu-description{border:0;box-shadow:none;background:#02061355;bottom:6.5%;left:18%;right:17%;font-family:MeleeSIS,sans-serif;font-size:clamp(16px,2vw,24px);font-weight:400;line-height:1.2}
+body:not([data-active-view=home]) main{position:relative;isolation:isolate}
+body:not([data-active-view=home]) main::before{content:"";position:absolute;inset:5px;z-index:-1;border:18px solid transparent;border-image:url("melee-assets/frame.png") 34 32 24 32 stretch;pointer-events:none;opacity:.7}
+@media(max-width:700px){html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{transform:translateY(-2%) skewX(-7deg) scaleX(.88)}html body.melee-native-frame .menu-description{bottom:6%;left:11%;right:11%;font-size:15px}body:not([data-active-view=home]) main::before{border-width:12px;inset:1px;opacity:.5}}
+.melee-native-controls .feature-card .selection-ripples{visibility:visible;translate:-20px 0}
+.melee-native-controls .feature-card{filter:none!important}
+.melee-native-controls .hub-control:not(.hub-danger){filter:none}
+
+html body .feature-card h2,html body .feature-card:nth-child(n+3) h2{transform:translateY(-2%) skewX(-7deg) scaleX(var(--native-label-fit,.92))}
+:root{--hub-display:MeleeMenu,MeleeSIS,sans-serif}
+html body.codex-view #chat{font-family:MeleeSIS,Arial,sans-serif}
+html body.codex-view .chat-panel{background:#080e24bf}
+html body a.brand.hub-control{display:inline-flex;align-items:center;justify-content:center;min-width:196px;min-height:48px;padding:9px 44px 9px 28px}
+html body .brand.hub-control>.hub-control-label{font-size:26px;line-height:1.15;letter-spacing:0;margin:0}
+
+html body.melee-native-frame .menu-preview a{-webkit-text-stroke:1px #030716;paint-order:stroke fill;text-shadow:none}
+
+/* Shared C-stick perspective; vertical touch scrolling remains available on features. */
+html body.melee-motion-ready:not([data-active-view=home]) .melee-camera-stage{transform:var(--menu-camera,none);transform-origin:50% 50%;touch-action:pan-y}
+html body.menu-dragging{user-select:none;-webkit-user-select:none;cursor:grabbing}
+@media(prefers-reduced-motion:reduce){html body.melee-motion-ready :is(main,.melee-camera-stage){transform:none!important}}
+
+/* Center each label in the rail, reserving the circular cap on the right. */
+html body .hub-control:not(.hub-compact){text-align:center;justify-content:center;align-items:center}
+html body .session-row.hub-control{text-align:center}
+
+html body .codex-toolbar>a.hub-control{min-width:168px;min-height:46px;padding:9px 44px 9px 26px;box-sizing:border-box;flex-shrink:0}
+html body.codex-view #session-new.hub-control{text-align:center}
+@media(max-width:600px){html body .codex-toolbar>a.hub-control{min-width:144px;padding-inline:22px 36px;font-size:18px}}
+
+/* Let source rings extend past the rail; native sprites replace only the surfaces. */
+.melee-native-controls .hub-control .hc-waves{visibility:visible}
+.melee-native-controls .hub-control>.hub-control-art{z-index:1}
+html body .hub-control:not(.hub-compact){overflow:visible}
+html body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+/* Measure the rail opening, reserving the sloped end, cap and outline. */
+html body .hub-control:not(.hub-compact):not(.melee-row)>.hub-control-label{transform:translateX(var(--native-control-shift,0px)) skewX(-7deg) scaleX(var(--native-control-fit,1))!important;transform-origin:center;white-space:nowrap;flex-shrink:0}
+
+/* Text and native rail commit their selection state in the same painted frame. */
+html body .hub-control.native-art-ready:not(.hub-compact):not(.melee-row):not(.hub-utility-tool):not(.melee-back){color:var(--hub-control-amber)!important;-webkit-text-stroke:.65px #03050b80}
+html body .hub-control.native-art-ready:not(.hub-compact):not(.melee-row):not(.hub-utility-tool):not(.melee-back)[data-native-selected=true]{color:#050500!important;-webkit-text-stroke:.25px #08090066}
+
+html body .feature-card.native-art-ready h2{color:var(--hub-control-amber)!important}
+html body .feature-card.native-art-ready[data-native-selected=true] h2{color:#050500!important}
+/* Named Melee compositions. This final layer supersedes generic rounded cards. */
+html body:where([data-melee-scene]:not([data-melee-scene=home])),html body .style-scene-sample[data-style-scene=event]{--scene-line:#809ac7;--scene-fill:#253c70;--scene-text:#d8e0ed;--scene-accent:#e1ae2e}
+html body[data-melee-scene=options],html body .style-scene-sample[data-style-scene=options]{--scene-line:#bc943e;--scene-fill:#795b1f}
+html body[data-melee-scene=gallery]{--scene-line:#8cc87a;--scene-fill:#365d37;background:#010116}
+html body[data-melee-scene=stage],html body .style-scene-sample[data-style-scene=stage]{--scene-line:#b9aad3;--scene-fill:#4f345f}
+html body[data-melee-scene=stage]{background:#0d0622}
+html body[data-melee-scene=character],html body .style-scene-sample[data-style-scene=character]{--scene-line:#909ca5;--scene-fill:#48515b}
+html body[data-melee-scene=character]{background:#030e1b}
+html body[data-melee-scene=gallery] .melee-background,html body[data-melee-scene=stage] .melee-background,html body[data-melee-scene=character] .melee-background{visibility:hidden}
+html body[data-melee-scene=gallery]::before,html body[data-melee-scene=gallery]::after{display:none}
+html body[data-melee-scene=character]::before{animation:none;transform:none;inset:0;opacity:.4;background:repeating-linear-gradient(40deg,transparent 0 80px,#1a283733 81px 86px,transparent 88px 94px),repeating-linear-gradient(-40deg,transparent 0 80px,#24334755 81px 86px,transparent 88px 94px)}
+html body[data-melee-scene=character]::after{display:none}
+html body[data-melee-scene=stage]::before{inset:0;transform:none;animation:none;opacity:.2;background:repeating-linear-gradient(0deg,transparent 0 31px,#b5adbe66 32px 33px),repeating-linear-gradient(90deg,transparent 0 31px,#b5adbe66 32px 33px)}
+html body[data-melee-scene=stage]::after{inset:0;border:0;box-shadow:none;transform:none;animation:none;background:linear-gradient(#10042cdd,#08091bf0),url('melee-assets/stage-light.png') center/cover;opacity:1}
+html body:not([data-melee-scene=home]) .melee-scene-root{position:relative;isolation:isolate;border:1px solid var(--scene-line);border-radius:0 14px 14px 0;margin-top:16px!important;margin-bottom:8px!important;padding:0 18px 8px!important;gap:8px;min-height:0}
+html body:not([data-melee-scene=home]) .melee-scene-root::before{display:none!important}
+html body .melee-scene-title{display:flex;flex:none;align-self:flex-start;align-items:center;gap:0;min-height:38px;max-width:100%;margin:-15px 0 2px 12px;color:var(--scene-text);font:30px/1.12 MeleeMenu,MeleeSIS,sans-serif;transform:skewX(-10deg);z-index:2}
+html body .melee-scene-title>span{padding:5px 18px 5px 4px;background:#050919}
+html body .melee-scene-title>strong:empty{display:none}
+html body .melee-scene-title>strong{font:inherit;padding:5px 30px 5px 18px;border:1px solid var(--scene-line);border-left:5px double var(--scene-line);background:var(--scene-fill);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);margin-left:-10px}
+html body .scene-caption-source{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}
+html body:not([data-melee-scene=home]) :is(.card,.finance-panel,.editor,.details,.discovery-column,.chat-panel){background:#040919a6!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body:not([data-melee-scene=home]) :is(.card,.finance-panel) :is(.card,.finance-panel){background:transparent!important}
+html body .melee-scene-root .screen-stack{padding-top:5px}
+html body .melee-scene-root>.screen-nav{border-top:1px solid var(--scene-line);gap:12px}
+html body .melee-row{position:relative!important;display:flex!important;align-items:center;justify-content:flex-start!important;min-height:42px!important;flex:none!important;padding:7px 16px 7px 28px!important;border:1px solid #8aa6c45c!important;border-radius:0!important;background:#020815a6!important;color:#d6dce5!important;text-align:left!important;font:22px/1.1 MeleeMenu,MeleeSIS,sans-serif!important;transform:none!important;box-shadow:none!important;cursor:pointer;margin:0!important}
+html body .melee-row:is(:hover,:focus-visible,[aria-current=page],[aria-current=true],[aria-selected=true]){background:linear-gradient(90deg,#d4a224de,#98741a99)!important;color:#070b13!important;border-color:#e4c553!important;outline-offset:2px}
+html body .melee-row::before{content:'';position:absolute;left:9px;top:50%;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:currentColor;opacity:0}
+html body .melee-row:is([aria-current=page],[aria-current=true],[aria-selected=true])::before{opacity:1}
+html body .melee-row>:is(.native-button-art,.hub-control-art){display:none!important}
+html body .melee-row .hub-control-label{font:inherit!important;transform:none!important;text-shadow:none!important;-webkit-text-stroke:0!important;white-space:nowrap!important}
+html body[data-melee-scene=event] #app-content #overview{padding:8px 10px!important}
+html body[data-melee-scene=event] :is(.mover-row,.account-line){border-bottom:1px solid #8198bb60;padding:9px 8px!important;transition:background-color 90ms}
+html body[data-melee-scene=event] :is(.mover-row,.account-line):hover{background:#3b52753d}
+html body[data-melee-scene=event] #overview :is(.warning,.value-scope){background:transparent!important;border-radius:0;border-width:1px 0 0!important}
+html body[data-melee-scene=event] #overview .portfolio-chart{border-top:1px solid #8198bb60}
+html body[data-melee-scene=options] .melee-scene-root :is(input:not([type=checkbox]):not([type=range]),select,textarea){border-radius:0!important;background:#030713!important;border-color:#b4964e80!important;box-shadow:none!important}
+html body[data-melee-scene=options] .melee-scene-root :is(input,select,textarea):focus{outline:2px solid #efcf59;outline-offset:1px}
+html body[data-melee-scene=options] .melee-scene-root :is(form,.eo-controls,.time-inputs,.fade-inputs){max-width:100%}
+html body[data-melee-scene=options] .melee-scene-root label:focus-within{color:#ffdc64}
+/* Character Select: game stage + a separate, red player/session tray. */
+html body[data-melee-scene=character] .eo-watch-sidebar{position:relative;background:linear-gradient(#24131fdb,#090e1be8),url('melee-assets/character-tray.png') center/100% 100%!important;border:1px solid #a6adb2!important;border-top:5px solid #8d4049!important;border-radius:0!important;padding:22px 18px 14px!important;box-shadow:inset 0 0 0 3px #121820,0 0 0 2px #3b414c!important}
+html body[data-melee-scene=character] .eo-watch-sidebar::before{content:'SESSION';position:absolute;left:12px;top:0;background:#7a313b;border:1px solid #bbc0c7;padding:2px 10px;color:#f4d66a;font:14px MeleeMenu,sans-serif;transform:skewX(-10deg)}
+html body[data-melee-scene=character] .spectator-shell{border:2px solid #6b747f;box-shadow:0 0 0 3px #0a1019;padding:0!important;background:#02080f}
+html body[data-melee-scene=character] .eo-hud{gap:4px;padding:4px}
+html body[data-melee-scene=character] .eo-vital{border-radius:0!important;background:#10151ddf!important;border-color:#aab1b8!important}
+html body[data-melee-scene=character] .eo-metrics dd{color:#f2d56c}
+html body[data-melee-scene=character] .eo-watch-sidebar #eo-loot{font-size:14px}
+html body[data-melee-scene=character] .eo-stop-row{padding-top:12px;border-top:1px solid #919ba655}
+/* Gallery: the selected audio is the subject, metadata is the quiet right pane. */
+html body[data-melee-scene=gallery] #screen-details>.details{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1120px;height:100%;align-items:center;padding:20px!important;background:transparent!important}
+html body[data-melee-scene=gallery] #details-title{display:none}
+html body[data-melee-scene=gallery] #details-form{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center;width:100%}
+html body[data-melee-scene=gallery] #details-form>:is(button,.form-rule,.checkbox-label){grid-column:1/-1}
+html body[data-melee-scene=gallery] #details-form :is(input,select){width:100%;margin:0;border-radius:0;background:#040815;border:1px solid #628460;font:16px MeleeSIS,sans-serif;padding:12px}
+html body[data-melee-scene=gallery] .track-gallery{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;margin:0}
+html body[data-melee-scene=gallery] .track-gallery canvas{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2/1;background:#040716;border:1px solid #496344}
+html body[data-melee-scene=gallery] .track-gallery figcaption{display:flex;flex-direction:column;text-align:center;gap:10px;margin-top:22px;font:20px MeleeSIS,sans-serif}
+html body[data-melee-scene=gallery] .track-gallery strong{font:36px MeleeMenu,sans-serif;color:#ffca00}
+/* Stage Select: source tile corners and a thin divided frame, not menu rails. */
+html body[data-melee-scene=stage] .melee-scene-root{border:5px double #a69db5;border-radius:16px!important}
+html body[data-melee-scene=stage] #discover{background:transparent!important;border:0!important;padding:8px!important}
+html body[data-melee-scene=stage] .discovery-column{min-width:0;padding:12px!important;overflow-wrap:anywhere}
+html body[data-melee-scene=stage] .discovery-column>h3{margin:0 0 4px;font-size:21px;color:#ffdc65}
+html body[data-melee-scene=stage] .discovery-description{margin:0 0 10px;font-size:14px;color:#bbc4d7}
+html body[data-melee-scene=stage] .discovery-song{border-top:1px solid #a79bb455}
+html body[data-melee-scene=stage] .discovery-note{margin:8px 0;color:#bbc4d7}
+html body[data-melee-scene=stage] #youtube-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-content:start}
+html body[data-melee-scene=stage] .youtube-result{display:flex;flex-direction:column;align-items:stretch;border-radius:0;border:1px solid #a89db7;background:#070a1acf;margin:0;padding:10px;gap:10px}
+html body[data-melee-scene=stage] .youtube-result img{border-radius:0;width:100%;max-height:150px;object-fit:cover}
+html body[data-melee-scene=stage] .youtube-result .youtube-use{align-self:center;width:170px;margin-top:auto}
+/* Codex uses a list + conversation, without competing framed cards. */
+html body.codex-view #chat.melee-scene-root{margin:0!important;padding:0!important;border:0;border-radius:0;background:#040919f2}
+html body.codex-view #session-sidebar{background:#0b1422;border:1px solid #8297b0;border-radius:0}
+html body.codex-view .chat-panel{background:#030817!important;border:0!important}
+html body.codex-view #chat-messages{background:transparent!important}
+html body.codex-view #chat-messages .message{border-radius:0!important}
+@media(max-width:700px){
+ html body:not([data-melee-scene=home]) .melee-scene-root{margin:16px 6px 5px!important;padding:0 8px 3px!important;width:auto!important;max-width:calc(100% - 12px)}
+ html body .melee-scene-title{font-size:22px;min-height:34px;margin:-14px 0 0 4px}
+ html body .melee-scene-title>span{padding-right:12px}html body .melee-scene-title>strong{padding:5px 18px 5px 13px}
+ html body .melee-scene-root>.screen-nav{gap:5px;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+ html body[data-melee-scene=character] #screen-watch{padding:4px;gap:16px;overflow:auto}
+ html body[data-melee-scene=character] .eo-watch-sidebar{padding:18px 14px 12px!important;margin-top:7px;min-height:340px}
+ html body[data-melee-scene=stage] #youtube-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body[data-melee-scene=stage] .youtube-result{padding:7px;gap:7px}html body[data-melee-scene=stage] .youtube-result .youtube-use{width:100%;font-size:15px!important}
+ html body[data-melee-scene=gallery] #screen-details>.details{display:flex!important;flex-direction:column;align-items:stretch;gap:18px;height:auto;padding:10px!important}
+ html body[data-melee-scene=gallery] .track-gallery canvas{max-height:120px;object-fit:contain}
+ html body[data-melee-scene=gallery] .track-gallery figcaption{margin-top:10px;font-size:15px}
+ html body[data-melee-scene=gallery] .track-gallery strong{font-size:26px}
+ html body[data-melee-scene=gallery] #details-form{grid-template-columns:80px minmax(0,1fr);gap:8px;font-size:13px}
+ html body[data-melee-scene=gallery] #details-form :is(input,select){min-height:42px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){html body .melee-data-row{transition:none}}
+/* These backgrounds replace the main-menu scene, even after its renderer is ready. */
+html body[data-melee-scene=gallery]{background:#010116!important}
+html body[data-melee-scene=character]{background:#030e1b!important}
+html body[data-melee-scene=stage]{background:#0d0622!important}
+body[data-melee-scene=character]::before,body[data-melee-scene=stage]::before,body[data-melee-scene=stage]::after{display:block!important}
+
+html body[data-melee-scene=options] #search-form{display:grid!important;grid-template-columns:110px minmax(0,1fr);gap:0;max-width:680px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:28px auto 10px!important}
+html body[data-melee-scene=options] #search-form label{position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;display:flex;align-items:center;padding:12px 16px;margin:0;background:#27303c80;border-bottom:1px solid #8a7d5855;font:22px MeleeMenu,sans-serif}
+html body[data-melee-scene=options] #search-form :is(input,select){width:100%;max-width:none!important;min-width:0;min-height:56px;background:#030713!important;border:1px solid #ad904b70!important;padding:12px 16px!important;font:18px MeleeSIS,sans-serif;box-sizing:border-box}
+html body[data-melee-scene=options] #search-form .search-icon{display:none}
+html body[data-melee-scene=options] #search-form #find{grid-column:2!important;justify-self:end;width:210px!important;margin-top:18px}
+html body[data-melee-scene=options] #upload-row{width:min(100%,680px)!important}
+@media(max-width:700px){html body[data-melee-scene=options] #search-form{grid-template-columns:75px minmax(0,1fr);margin-top:18px!important}html body[data-melee-scene=options] #search-form label{padding:10px 6px;font-size:17px}html body[data-melee-scene=options] #search-form :is(input,select){font-size:15px;padding:8px!important;min-height:50px}html body[data-melee-scene=options] #search-form #find{grid-column:1/-1!important;width:210px!important}html body[data-melee-scene=stage] .song-tile>span{font-size:16px!important}}
+html body:not([data-melee-scene=home]) .melee-scene-root main::before{display:none!important}
+html body[data-melee-scene=event] .melee-background,html body[data-melee-scene=options] .melee-background{opacity:.38}
+html body[data-melee-scene=event] #overview,html body[data-melee-scene=event] #monthly-progress{background:#04091bd9!important}
+html body[data-melee-scene=event] .mover-row{padding-block:5px!important;font-size:14px}
+@media(max-width:1099px){html body .finance-screen-host>.screen-nav>.melee-row{display:none!important}}
+@media(max-width:700px){html body .melee-scene-title{font-size:22px}html body[data-melee-scene=event] .mover-row{font-size:13px}}
+html body[data-melee-scene=options] .melee-scene-root details>summary{border-radius:0!important;border:1px solid #a9925c80;background:#101521b8;min-height:42px;padding:10px 16px;box-sizing:border-box}
+html body[data-melee-scene=options] .melee-scene-root details[open]>summary{background:#8f702c70;color:#f3d97e}
+html body[data-melee-scene=gallery] #details-form>label{font:14px MeleeSIS,sans-serif;letter-spacing:0;color:#b8cbb3}
+html body[data-melee-scene=gallery] #details-form>:is(#save,#save-only){width:min(100%,290px);min-height:46px;justify-self:center;font-size:21px!important}
+html body[data-melee-scene=gallery] #details-form #save-only .hub-control-label{font-size:19px!important}
+html body[data-melee-scene=options] .editor-title h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+html body .session-row.melee-row{display:block!important;overflow:hidden!important;text-overflow:ellipsis;white-space:nowrap!important;font-size:17px!important;min-height:44px!important;padding-left:24px!important}
+html body.codex-view .chat-message.user{border-radius:0!important;background:#16243a!important;border-left:2px solid #697d9b}
+html body.codex-view :is(#session-search,#session-project){border-radius:0!important;border-color:#8198b5;background:#050b17}
+html body:not([data-melee-scene=home]) button.hub-control:not(.hub-compact):not(.melee-row):not([aria-controls]){min-width:145px}
+@media(max-width:700px){html body[data-melee-scene=event] .mover-row{font-size:13px}}
+@media(min-width:1100px){html body #app-content.melee-scene-root{width:calc(100% - 32px);margin-inline:auto}}
+
+/* Static family patterns are fallback only; the retained renderer owns source motion. */
+html body:is([data-melee-scene=character],[data-melee-scene=stage]) .melee-background{visibility:hidden}
+html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage]) .melee-background{visibility:visible}
+html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage])::before,html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage])::after{display:none!important}
+html body[data-melee-scene=gallery] .melee-background{visibility:hidden}
+
+html.melee-feature-background-ready,html body.melee-feature-background-ready:is([data-melee-scene=character],[data-melee-scene=stage]){background:transparent!important}
+/* Unified feature compositions. Keep data/forms real; retain native navigation art. */
+/* Connected title and heavy outside/light inside frame echo the source scene rails. */
+html body:not([data-melee-scene=home]) .melee-scene-root{border:2px solid var(--scene-line);border-radius:25px 25px 20px 20px;box-shadow:inset 0 0 0 4px #10214d77,0 0 0 2px #364f9c66;padding:0 20px 10px!important;margin-top:24px!important;overflow:visible!important}
+html body .melee-scene-title{margin:-24px 0 5px 12px;min-height:45px;font-size:30px}
+html body .melee-scene-title>strong{background:linear-gradient(110deg,var(--scene-fill),#10182ebf);border:2px solid var(--scene-line);border-left:8px double var(--scene-line);padding:6px 40px 6px 20px;box-shadow:inset 0 0 0 3px #a7c2ff20}
+html body .melee-scene-title>span{background:#050919;white-space:nowrap}
+/* EVENT MATCH: framed subject table, numbered rows, amber focus, blue score regions. */
+html body[data-melee-scene=event]{--scene-line:#6987e1;--scene-fill:#304d9e}
+html body .melee-row{border:0!important;border-bottom:2px solid #779bc4!important;min-height:43px!important;padding:6px 12px 6px 51px!important;font:22px/1.1 MeleeSIS,sans-serif!important;background:#030715a3!important}
+html body .melee-row::before{content:attr(data-row-number);opacity:1!important;display:flex;align-items:center;justify-content:center;left:0;top:0;translate:none;width:38px;height:100%;border-radius:0;border-right:2px solid #779bc4;background:transparent;color:#bbbed0;font:20px MeleeMenu,sans-serif}
+html body .melee-row:is([aria-current=page],[aria-selected=true]){background:#b08b24c9!important;color:#fff5d0!important;box-shadow:inset 0 0 0 1px #e4d090!important}
+html body .melee-row:is([aria-current=page],[aria-selected=true])::before{color:#101119}
+html body[data-melee-scene=event] .price-movement h3{letter-spacing:.035em}
+html body[data-melee-scene=event] .mover-row:nth-child(even){background:#26365133}
+html body[data-melee-scene=event] .mover-row:hover{background:#a98a2630}
+/* CHARACTER SELECT: one metal header, dark diagonal ground and red player tray. */
+html body[data-melee-section='Endless Online']{--scene-line:#9aa7b2;--scene-fill:#434f5b}
+html body[data-melee-section='Endless Online'] .melee-scene-root{border:0;border-radius:0;box-shadow:none;background:transparent;max-width:1440px;width:100%;box-sizing:border-box;padding-inline:18px!important;margin-top:12px!important}
+/* Keep the Endless Online header and Watch rails on one grid. */
+html body[data-melee-section='Endless Online']>header{max-width:1404px;width:calc(100% - 36px);box-sizing:border-box}
+html body[data-melee-section='Endless Online'] :is(#screen-watch>.spectator-shell,main>.screen-nav){max-width:none;width:100%;align-self:stretch}
+html body[data-melee-section='Endless Online'] .melee-scene-title{margin:0 0 8px;width:100%;max-width:none;transform:none;min-height:47px;background:linear-gradient(125deg,#4a5661 0 30%,#25323e 30% 73%,#080f19 73%);border-block:2px solid #a0acb5;clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);font-size:28px}
+html body[data-melee-section='Endless Online'] .melee-scene-title>span{background:transparent;font-style:italic;padding:5px 25px;color:#0a0e14;text-shadow:0 1px #8a969e}
+html body[data-melee-section='Endless Online'] .melee-scene-title>strong{background:#030c17;border:2px solid #a0acb5;border-radius:20px;clip-path:none;box-shadow:inset 0 0 0 3px #3a4a58;transform:skewX(-15deg);font-size:24px;padding:4px 40px}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar{border:3px solid #afadb0!important;border-top:8px solid #bd4c55!important;background:repeating-linear-gradient(0deg,#661d2850 0 18px,#0c101b33 18px 25px),linear-gradient(120deg,#5b2635dd,#101625e8)!important;box-shadow:inset 0 0 0 3px #281821,0 0 0 2px #10151f!important;padding-top:33px!important}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar::before{content:'LIVE SESSION';top:0;left:10px;padding:3px 15px;transform:skewX(-12deg);background:#9e3742;border:2px solid #cc9c5b;color:#ffe075;font-size:18px}
+html body[data-melee-section='Endless Online'] .eo-metrics>div{border-bottom:1px solid #a9acb24d;padding:6px 0}
+html body[data-melee-section='Endless Online'] #eo-loot{width:100%;border-collapse:collapse}
+html body[data-melee-section='Endless Online'] #eo-loot :is(th,td){padding:8px 4px;border-bottom:1px solid #9ca1ab60}
+html body[data-melee-section='Endless Online'] #eo-loot th{background:#1c2433;color:#f3d886;text-align:left}
+html body[data-melee-section='Endless Online'] .playtest-controls{max-width:850px;margin:0 auto;width:100%;padding:14px!important;background:transparent!important}
+html body[data-melee-section='Endless Online'] .eo-controls{display:grid;grid-template-columns:1fr!important;gap:8px!important}
+html body[data-melee-section='Endless Online'] .eo-controls label{display:grid;grid-template-columns:140px minmax(0,1fr);align-items:center;padding:6px 18px;background:linear-gradient(100deg,#53606e99,#141d2bb3);border:1px solid #a2a8af80;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);font:22px MeleeMenu,sans-serif!important}
+html body[data-melee-section='Endless Online'] .eo-controls label:focus-within{background:linear-gradient(100deg,#b48d2d,#352b16)}
+html body[data-melee-section='Endless Online'] .eo-controls select{border-radius:0;background:#030812;border:1px solid #9cabb5}
+html body[data-melee-section='Endless Online'] #chat .chat-panel{border:2px solid #9aa8b5!important;background:#0a111fee!important;box-shadow:inset 0 0 0 3px #263849!important}
+/* Music uses ONE Stage Select shell, even as a song progresses into editing. */
+html body[data-melee-section=Music] .melee-scene-root{border:3px double #b8a8d0;border-radius:18px;--scene-line:#b8a8d0;--scene-fill:#573d72}
+html body[data-melee-section=Music] #screen-edit{overflow:auto;overscroll-behavior:contain;gap:10px;padding:12px 18px}
+html body[data-melee-section=Music] #search-form{display:grid;grid-template-columns:160px minmax(0,1fr) 180px;gap:12px;background:#0b1028d9!important;border:1px solid #8d83a5!important;border-radius:0!important;padding:18px!important;width:100%;max-width:100%;margin:12px 0 0!important}
+html body[data-melee-section=Music] #search-form :is(label,.search-icon){display:none}
+html body[data-melee-section=Music] #search-form :is(input,select){min-width:0;max-width:none;width:100%;border:1px solid #a198b6;border-radius:0;background:#030718;min-height:46px;padding:8px 12px}
+html body[data-melee-section=Music] #search-form #find{width:180px;grid-column:auto;margin:0}
+html body[data-melee-section=Music] #screen-search>#search-form{width:100%!important;max-width:none!important;margin-inline:0!important;box-sizing:border-box}
+html body[data-melee-section=Music] .upload-label{color:#efcc75;font:21px MeleeMenu,sans-serif;cursor:pointer}
+html body[data-melee-section=Music] #workspace.music-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:20px;width:100%;align-items:start;margin:0}
+html body[data-melee-section=Music] #workspace.music-workspace[hidden]{display:none}
+html body[data-melee-section=Music] .music-workspace>:is(.editor,.details){background:#090c21d9!important;border:1px solid #a298b4!important;padding:16px!important;min-width:0;border-radius:0!important}
+html body[data-melee-section=Music] .music-workspace h2{font:24px MeleeMenu,sans-serif;margin:0 0 14px;color:#e6d6a2}
+html body[data-melee-section=Music] .music-workspace .editor-title h2{position:static;width:auto;height:auto;clip-path:none;margin:0}
+html body[data-melee-section=Music] .wave-stage{height:clamp(100px,20dvh,190px);border-radius:0}
+html body[data-melee-section=Music] .edit-controls{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:0}
+html body[data-melee-section=Music] .edit-controls>.music-fades{width:100%}
+html body[data-melee-section=Music] :is(.music-fades,.music-suggestion)>summary{padding:6px 12px;background:#31324788;border:1px solid #9a8ca580;min-height:36px;font:18px MeleeMenu,sans-serif;cursor:pointer}
+html body[data-melee-section=Music] .music-suggestion{margin:6px 0}
+html body[data-melee-section=Music] .music-suggestion .suggested{margin:0;padding:10px}
+html body[data-melee-section=Music] .music-suggestion .suggested-icon{display:none}
+html body[data-melee-section=Music] .music-workspace #details-form{display:grid;grid-template-columns:75px minmax(0,1fr);gap:12px 10px;align-items:center}
+html body[data-melee-section=Music] #details-form label{font:14px MeleeSIS,sans-serif;color:#c6bbcf}
+html body[data-melee-section=Music] #details-form :is(input,select){width:100%;min-width:0;min-height:42px;margin:0;padding:8px;background:#030718;border:1px solid #a198b6;border-radius:0}
+html body[data-melee-section=Music] #details-form>:is(button,.checkbox-label,.form-rule){grid-column:1/-1}
+html body[data-melee-section=Music] #details-form>button{width:min(100%,260px);justify-self:center;margin:0}
+html body[data-melee-section=Music] #details-form .form-rule{margin:0}
+html body[data-melee-section=Music] .control-heading h3{font-size:17px;margin:0}
+html body[data-melee-section=Music] .time-inputs{margin:7px 0 0}
+html body[data-melee-section=Music] .time-inputs input{min-height:40px}
+html body[data-melee-section=Music] .source-heading p{overflow-wrap:anywhere}
+html body[data-melee-section=Music] .music-loaded .intro{min-height:40px;margin:0}
+html body[data-melee-section=Music] main>.screen-nav{display:flex;justify-content:center;gap:20px}
+html body[data-melee-section=Music] main>.screen-nav>button{flex:0 1 280px}
+@media(max-width:700px){
+ html body:not([data-melee-scene=home]) .melee-scene-root{padding:0 8px 6px!important;margin-top:24px!important}
+ html body .melee-scene-title{font-size:22px;min-height:37px;margin:-21px 0 3px 3px}
+ html body .melee-scene-title>strong{padding:5px 22px 5px 14px}
+ html body[data-melee-section=Music] #search-form{grid-template-columns:minmax(0,1fr) 125px;gap:8px;padding:12px!important;margin:8px 0 0!important}
+ html body[data-melee-section=Music] #search-form #find{width:125px;min-width:0;font-size:18px!important}
+ html body[data-melee-section=Music] #workspace.music-workspace{grid-template-columns:1fr;gap:12px}
+ html body[data-melee-section=Music] .music-workspace>:is(.editor,.details){padding:10px!important}
+ html body[data-melee-section=Music] .wave-stage{height:110px}
+ html body[data-melee-section=Music] .wave-tools{margin:5px 0}
+ html body[data-melee-section=Music] .wave-tools button{font-size:13px!important;padding:5px;min-height:36px}
+ html body[data-melee-section=Music] .music-workspace #details-form{gap:8px}
+ html body[data-melee-section=Music] main>.screen-nav{gap:8px;display:flex}
+ html body[data-melee-section='Endless Online'] .melee-scene-title{min-height:42px;margin:0 0 7px}
+ html body[data-melee-section='Endless Online'] .melee-scene-title>span{font-size:19px;padding:6px 12px}
+ html body[data-melee-section='Endless Online'] .melee-scene-title>strong{font-size:20px;padding:4px 20px}
+ html body[data-melee-section='Endless Online'] .eo-controls label{grid-template-columns:70px minmax(0,1fr);font-size:18px!important;padding-inline:12px}
+}
+
+/* Custom Rules keeps the same connected frame, with red rails and label/value rows. */
+html body[data-melee-scene=options]{--scene-line:#bc5538;--scene-fill:#7b3627}
+html body[data-melee-scene=options] .melee-scene-root{box-shadow:inset 0 0 0 4px #59281f66,0 0 0 2px #7f342866}
+html body[data-melee-scene=options] .finance-screen-host>.screen-nav{gap:7px}
+html body[data-melee-scene=options] .melee-row{border:1px solid #a29c87!important;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);background:linear-gradient(90deg,#4a4c4c99,#10151ec9)!important}
+html body[data-melee-scene=options] .melee-row:is([aria-current=page],[aria-selected=true]){background:linear-gradient(90deg,#d2a634dd,#7e651e99)!important}
+html body[data-melee-section=Music] .topbar{justify-content:flex-start;gap:14px}
+html body[data-melee-section=Music] .topbar .project-title{border-left:1px solid #8e92aa66;padding-left:14px;font:22px MeleeSIS,sans-serif}
+html body[data-melee-section=Music] .melee-scene-root>.screen-stack{overflow:hidden}
+/* The old editor card's 26px inner gutters do not belong inside the merged pane. */
+html body[data-melee-section=Music] .music-workspace .editor-title{padding:0!important;margin:0 0 6px!important}
+html body[data-melee-section=Music] .music-workspace :is(.source-heading,.wave-tools,.wave-stage,.ruler,.transport,.edit-controls){margin-inline:0!important;padding-inline:0!important}
+html body[data-melee-section=Music] .music-workspace .source-heading{margin-block:0 5px}
+html body[data-melee-section=Music] .music-workspace .wave-tools{margin-block:4px 8px}
+html body[data-melee-section=Music] .music-workspace .transport{margin-block:6px 8px}
+html body[data-melee-section=Music] .music-workspace .edit-controls{padding-bottom:0;margin-top:6px}
+html body[data-melee-section=Music] .music-workspace .wave-stage{height:clamp(90px,15dvh,140px)}
+html body[data-melee-section=Music] .music-workspace .control-heading{margin:0}
+html body[data-melee-section=Music] main>.intro{position:absolute;right:22px;top:4px;z-index:3;min-height:0!important;margin:0!important}
+html body[data-melee-section=Music] .music-workspace .time-inputs{font-size:12px;gap:8px}
+html body[data-melee-section=Music] .music-workspace .time-inputs input{font-size:18px;padding:7px;margin-top:3px}
+@media(max-width:700px){html body[data-melee-section=Music] main>.intro{top:37px;right:12px}html body[data-melee-section=Music] .music-loaded #screen-edit{padding-top:45px}html body[data-melee-section=Music] .music-workspace .wave-stage{height:100px}}
+
+html body[data-melee-section=Music] .music-workspace .edit-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body[data-melee-section=Music] .music-workspace .edit-controls>div{grid-column:1/-1}
+html body[data-melee-section=Music] .music-workspace .edit-controls>details{margin:0!important;min-width:0}
+html body[data-melee-section=Music] .music-workspace .wave-stage{height:90px}
+html body[data-melee-section=Music] .music-workspace :is(.wave-tools,.transport){min-height:36px}
+html body[data-melee-section=Music] .music-workspace :is(.wave-tools button,#preview-original,#play){min-height:36px!important;height:36px!important;padding-block:4px!important}
+html body[data-melee-section=Music] .music-workspace #keep-all{min-height:30px!important;height:30px!important;font-size:16px!important;padding:4px 10px!important}
+html body[data-melee-section=Music] .music-workspace .time-inputs input{min-height:36px;height:36px;box-sizing:border-box}
+html body[data-melee-section=Music] .music-workspace .control-heading{min-height:30px}
+html body[data-melee-section=Music] .music-workspace .music-fades[open],html body[data-melee-section=Music] .music-workspace .music-suggestion[open]{grid-column:1/-1}
+
+html body[data-melee-section=Music] .music-save-actions{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px}
+html body[data-melee-section=Music] .music-save-actions>button{width:min(100%,260px);margin:0}
+html body[data-melee-section=Music] .music-zoom{display:contents}
+html body[data-melee-section=Music] .music-zoom>summary{display:none}
+html body[data-melee-section=Music] .music-zoom>.wave-tools{display:flex}
+@media(max-width:700px){
+ html body[data-melee-section=Music] main>.intro{top:-7px;right:8px;width:135px}
+ html body[data-melee-section=Music] #reset{min-width:130px!important;width:135px!important;font-size:17px!important;min-height:36px!important}
+ html body[data-melee-section=Music] .melee-scene-title{font-size:20px}
+ html body[data-melee-section=Music] .melee-scene-title>strong{padding-right:15px}
+ html body[data-melee-section=Music] .music-loaded #screen-edit{padding-top:7px}
+ html body[data-melee-section=Music] .music-workspace .source-heading{display:none}
+ html body[data-melee-section=Music] .music-workspace h2{font-size:20px;margin-bottom:7px}
+ html body[data-melee-section=Music] .music-workspace .editor-title{margin-bottom:5px!important}
+ html body[data-melee-section=Music] .music-zoom{display:block;margin-bottom:5px}
+ html body[data-melee-section=Music] .music-zoom>summary{display:block;font:14px MeleeSIS,sans-serif;cursor:pointer;color:#c8b8d4;padding:4px 0}
+ html body[data-melee-section=Music] .music-zoom:not([open])>.wave-tools{display:none}
+ html body[data-melee-section=Music] .music-workspace .music-suggestion>summary,html body[data-melee-section=Music] .music-workspace .music-fades>summary{font-size:15px;white-space:nowrap;padding:6px;min-height:32px}
+ html body[data-melee-section=Music] .music-workspace .transport{margin:4px 0!important}
+ html body[data-melee-section=Music] .music-save-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ html body[data-melee-section=Music] .music-save-actions>button{width:100%;min-width:0!important;font-size:17px!important}
+ html body[data-melee-section=Music] .music-workspace #details-form{grid-template-columns:64px minmax(0,1fr);gap:6px 8px}
+ html body[data-melee-section=Music] .music-workspace #details-form :is(input,select){min-height:38px;height:38px;padding:6px;font-size:15px}
+}
+
+@media(max-width:700px){
+ html body[data-melee-section=Music] .music-workspace .editor{position:relative}
+ html body[data-melee-section=Music] .music-workspace #duration-badge{display:none}
+ html body[data-melee-section=Music] .music-zoom{position:absolute;right:12px;top:7px;z-index:3}
+ html body[data-melee-section=Music] .music-zoom[open]{background:#101329;padding:5px;border:1px solid #a298b4}
+ html body[data-melee-section=Music] .music-workspace .wave-stage{height:70px}
+ html body[data-melee-section=Music] .music-workspace #details-form label{font-size:12px}
+}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details{border:1px solid #9b8e7480!important;border-radius:0!important;background:#090e1cc9!important;margin:0!important;padding:12px!important;box-shadow:none!important}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details>summary{background:transparent!important;border-width:0 0 1px!important;padding:8px!important}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details>ul{list-style:none;padding:0;margin:8px 0}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details>ul>li{padding:9px 8px;border-bottom:1px solid #9a928055;font:18px MeleeSIS,sans-serif}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details>ul>li>ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:4px 0;margin:0}
+html body[data-melee-scene=options] .finance-screen-host .app-screen>details>ul>li>ul>li{padding:0;margin:0}
+html body[data-melee-scene=options] .account-name-editor>button{border-radius:0!important;background:#151c2c!important;border:1px solid #939aab66!important;padding:6px!important;min-height:32px!important}
+html body[data-melee-section='Endless Online'] .playtest-controls>.chat-actions,html body[data-melee-section='Endless Online'] .playtest-controls .chat-actions{justify-content:flex-end}
+html body[data-melee-section='Endless Online'] .playtest-controls .chat-actions button{flex:none;width:240px;min-width:0}
+html body[data-melee-section='Endless Online'] :is(.playtest-controls,#chat)>.section-title h2,html body[data-melee-section='Endless Online'] .playtest-controls>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body[data-melee-section='Endless Online'] #chat-messages .chat-message{border-radius:0!important}
+@media(min-width:900px){
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar{gap:6px;padding-bottom:8px!important}
+ html body[data-melee-section='Endless Online'] .eo-metrics{gap:8px 12px;padding:2px 4px}
+ html body[data-melee-section='Endless Online'] .eo-metrics>div{padding:2px 0}
+ html body[data-melee-section='Endless Online'] .eo-extra-content{padding:2px 4px;gap:6px}
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-breakdowns>section{padding-top:4px}
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-breakdowns h3{margin-bottom:4px}
+ html body[data-melee-section='Endless Online'] #eo-loot :is(th,td){padding:4px}
+ html body[data-melee-section='Endless Online'] .eo-stop-row{padding-top:6px}
+}
+
+/* Finance uses the full frame; only long records scroll inside their content card. */
+html body #app-content .finance-screen-host .app-screen:not([hidden]),html body #app-content.finance-screen-host .app-screen:not([hidden]){display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
+html body #app-content .app-screen>details{display:flex;flex-direction:column;min-height:0;max-height:100%;flex:1;padding:12px!important;overflow:auto;scrollbar-width:thin}
+html body #app-content .app-screen>details>summary{flex:none;padding:4px 0 8px!important;font-size:20px}
+html body #app-content #overview{padding:10px!important}
+html body #app-content #overview>div{margin-top:4px}
+html body #app-content #overview .price-movement{margin-top:8px;padding-top:6px}
+html body #app-content #overview .mover-row{padding:4px 0}
+html body #app-content #overview .portfolio-chart svg{max-height:125px}
+@media(min-width:1100px){
+ html body #app-content #by-account>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px;margin:0;padding:0;list-style:none}
+ html body #app-content #by-account>ul>li{margin:0;padding:6px 0}
+ html body #app-content #by-account .account-line{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+ html body #app-content #by-account .account-amounts{justify-content:space-between}
+}
+
+html body #app-content #by-account>h3{display:none}
+html body #app-content .finance-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px;flex:none}
+html body #app-content .finance-subtabs button{padding:8px 14px!important;min-height:38px!important;border:1px solid #839ac0;border-radius:0;background:#081226;color:#d7deeb;font:inherit;cursor:pointer}
+html body #app-content .finance-subtabs button[aria-selected=true]{background:#a18635;color:#fff3c0}
+html body #app-content .finance-topic-panels{display:block!important;min-height:0}
+html body #app-content .finance-topic-panels>[hidden]{display:none!important}
+html body #app-content .finance-topic-panels>details>summary{display:none}
+html body #app-content .finance-topic-panels>details{margin:0!important;padding:8px!important}
+html body #app-content #overview{scrollbar-gutter:stable}
+@media(max-width:600px){
+ html body #app-content .finance-subtabs{gap:5px;margin:4px 0 8px}
+ html body #app-content .finance-subtabs button{font-size:14px;padding:6px 9px!important;min-height:32px!important}
+}
+
+
+/* Search, preview and edit share a frame but own separate panels. */
+html body[data-melee-section=Music] #screen-search {
+ display:flex; flex-direction:column; gap:8px; padding:8px 12px; overflow:hidden;
+}
+html body[data-melee-section=Music] #screen-search>#youtube-results {
+ display:flex; flex-direction:column; flex:1; min-height:0;
+}
+html body[data-melee-section=Music] :is(#screen-search,#screen-edit,#youtube-preview,#youtube-results)[hidden] {
+ display:none!important;
+}
+html body[data-melee-section=Music] #youtube-preview {
+ display:flex; flex-direction:column; justify-content:center; align-items:center;
+ gap:10px; padding:4px; min-height:0; height:100%; overflow:auto;
+}
+html body[data-melee-section=Music] #preview-heading {
+ max-width:680px; margin:0; font-size:18px; text-align:center;
+}
+html body[data-melee-section=Music] #preview-player {width:min(100%,680px)}
+html body[data-melee-section=Music] #preview-player iframe {
+ display:block; border:0; width:100%; height:clamp(200px,45dvh,382px);
+}
+html body[data-melee-section=Music] .preview-actions {
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px;
+}
+html body[data-melee-section=Music] #search-form {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+}
+html body[data-melee-section=Music] #search-form[hidden] {display:none!important}
+html body[data-melee-section=Music] .music-save-actions {
+ display:flex; flex-direction:column; gap:4px; align-items:stretch;
+}
+html body[data-melee-section=Music] .music-save-actions>#save {
+ width:100%; min-height:54px!important; font-size:24px!important;
+}
+html body[data-melee-section=Music] .music-save-actions>#save-only {
+ box-sizing:border-box; width:clamp(min(100%, 148px), 50%, 100%); min-width:0!important;
+ min-height:54px!important; padding:6px 28px 6px 16px!important;
+ align-self:center; background:transparent; border:0; font-size:20px!important;
+}
+html body[data-melee-section=Music] #spotify-settings {padding:4px 12px}
+html body[data-melee-section=Music] #spotify-form {
+ display:flex; flex-wrap:wrap; align-items:end; gap:8px; padding:6px 0;
+}
+html body[data-melee-section=Music] #spotify-form p {width:100%; margin:0}
+html body[data-melee-section=Music] #spotify-form label {display:grid; gap:3px}
+@media(max-width:700px){
+ html body[data-melee-section=Music] #screen-search {padding:6px}
+ html body[data-melee-section=Music] #youtube-preview {justify-content:flex-start}
+ html body[data-melee-section=Music] #preview-player iframe {height:clamp(200px,36dvh,300px)}
+ html body[data-melee-section=Music] .preview-actions {gap:6px}
+ html body[data-melee-section=Music] main>.screen-nav {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+html body[data-melee-section=Music] #youtube-results {width:100%; margin:0 auto}
+html body[data-melee-section=Music] #youtube-list .youtube-result {padding:0}
+html body[data-melee-section=Music] #youtube-list .youtube-use {
+ display:flex; flex-direction:column; align-items:stretch; text-align:left;
+ width:100%; height:100%; gap:8px; padding:8px; border:0; background:transparent;
+}
+html body[data-melee-section=Music] #youtube-list .youtube-use:hover:not(:disabled) {background:#262b49}
+html body[data-melee-section=Music] #youtube-list .youtube-info h3 {margin-bottom:3px}
+@media(max-width:700px){
+ html body[data-melee-section=Music] #screen-edit {padding:6px}
+ html body[data-melee-section=Music] main>.screen-nav {display:grid;gap:6px}
+}
+
+/* A compact header refresh leaves room for conversation and search. */
+html body .chat-actions.recovery:not(:has(button:not([hidden]))){display:none}
+html body #app-content .finance-subtabs{position:sticky;top:-1px;z-index:2;background:#0b1327;padding:4px 0}
+html body #app-content .finance-topic-panels>details>:is(div,p,form){min-width:0}
+
+/* Watch controls fill the tray, with room for the longer stop label. */
+html body[data-melee-section='Endless Online'] #screen-watch .eo-stop-row{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px;
+}
+html body[data-melee-section='Endless Online'] #screen-watch :is(#eo-stop,#eo-connect){
+ display:inline-flex;width:100%;min-width:0;min-height:44px;height:44px;
+ justify-content:center;padding:6px 26px 6px 16px;font-size:18px;
+}
+html body[data-melee-section='Endless Online'] #screen-watch #eo-handoff{
+ grid-column:1/-1;padding-inline:4px;min-height:16px;line-height:16px;
+}
+
+html body[data-melee-section='Endless Online'] #screen-watch #eo-handoff:empty{display:block}
+html body[data-melee-section='Endless Online'] #screen-watch #eo-status{
+ top:auto;bottom:8px;left:8px;right:8px;z-index:2;margin:0;pointer-events:none;
+}
+/* Keep phone Watch inside one screen, with a compact status bar and visible stats. */
+#eo-session-data{display:contents}
+@media(min-width:900px){
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-stop-row{margin-top:auto}
+}
+
+
+@media(max-width:899px){
+ html body[data-melee-section='Endless Online'] #screen-watch{
+  display:flex;overflow:hidden;padding:2px;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch>.spectator-shell{
+  display:flex;flex:1;min-height:0;margin:0;gap:4px;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-viewer{
+  flex:1;min-height:0;width:100%;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-viewer img{
+  /* The host shares one frame sized for its largest viewer. Keep the player centered at native scale. */
+  inset:auto;top:50%;left:50%;width:auto;height:auto;min-width:100%;min-height:100%;
+  max-width:none;max-height:none;transform:translate(-50%,-50%);object-fit:cover;
+  image-rendering:pixelated;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-watch-sidebar{
+  position:relative;min-height:0;max-height:none;margin:0;align-self:stretch;overflow:visible;
+  padding:3px 5px!important;border-width:1px!important;background:#160e1d!important;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-watch-sidebar::before{display:none}
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar #eo-session-data{
+  display:block;position:absolute;z-index:4;inset:auto -1px calc(100% + 4px);
+  max-height:min(44dvh,320px);overflow:auto;overscroll-behavior:contain;
+  padding:8px;background:#180f20;border:1px solid #ae8c9a;
+ }
+ html body[data-melee-section='Endless Online'] #eo-session-data .eo-extra-stats{
+  max-height:none;overflow:visible;
+ }
+ html body[data-melee-section='Endless Online'] #screen-watch .eo-stop-row{padding:2px 4px}
+ html body[data-melee-section='Endless Online'] main>.screen-nav{padding-top:3px}
+}
+@media(max-width:700px){
+ html body[data-melee-section='Endless Online'] .melee-scene-title{
+  min-height:34px;margin-bottom:3px;font-size:19px;
+ }
+ html body[data-melee-section='Endless Online'] .melee-scene-title>span{padding:3px 12px}
+ html body[data-melee-section='Endless Online'] .melee-scene-title>strong{
+  padding:2px 18px;font-size:17px;
+ }
+ html body[data-melee-section='Endless Online'] .playtest-controls .eo-controls{gap:4px!important}
+ html body[data-melee-section='Endless Online'] .eo-controls label{
+  font-size:16px!important;grid-template-columns:70px minmax(0,1fr);padding:4px 9px;
+ }
+ html body[data-melee-section=Music] main>.screen-nav{
+  grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;
+ }
+ html body[data-melee-section=Music] main>.screen-nav>.hub-control{
+  padding-inline:6px 14px;font-size:16px;
+ }
+}
+@media(max-width:700px){
+ /* Keep display lettering on rails and use the phone's UI font for dense data. */
+ html body :is(#chat-messages,#chat-status,#eo-job,#eo-output,#eo-handoff,
+  .eo-metrics,.eo-vitals,#app-content table,#app-content .section-picker,
+  #app-content .finance-subtabs,.youtube-info,#details-form label),
+ html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){
+  font-family:system-ui,-apple-system,sans-serif;
+ }
+ html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+ html body :is(.eo-metrics,.eo-vitals,#app-content table){font-variant-numeric:tabular-nums}
+ html body .app-tabs{backdrop-filter:none;background-color:#08112a}
+}
+
+/* Tasks is a control desk: compact setup beside an always-visible run console. */
+html body[data-melee-section='Endless Online'] #screen-actions{overflow:hidden;padding:6px 8px}
+html body[data-melee-section='Endless Online'] #screen-actions .playtest-controls{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ gap:20px;align-items:stretch;width:100%;max-width:none;margin:0 auto;height:100%;min-height:0;
+ padding:4px!important;overflow:hidden;
+}
+html body[data-melee-section='Endless Online'] .eo-task-setup{min-width:0;min-height:0;overflow:auto;padding:0}
+html body[data-melee-section='Endless Online'] .eo-task-note{font:14px/1.4 MeleeSIS,sans-serif;margin:0 0 12px;color:#b9c3d3}
+html body[data-melee-section='Endless Online'] .eo-task-setup #eo-form{margin:0;max-width:none}
+html body[data-melee-section='Endless Online'] .eo-task-setup .eo-controls{gap:8px!important}
+html body[data-melee-section='Endless Online'] .eo-task-setup .eo-controls label{
+ grid-template-columns:76px minmax(0,1fr);padding:6px 12px;font-size:18px!important;
+}
+html body[data-melee-section='Endless Online'] .eo-task-setup select{width:100%;min-width:0;min-height:44px;padding:7px 8px;font-size:16px}
+html body[data-melee-section='Endless Online'] .eo-task-setup .chat-actions{margin:10px 0 0;justify-content:flex-end}
+html body[data-melee-section='Endless Online'] .eo-task-setup .chat-actions #eo-start{width:230px;max-width:100%;font-size:19px}
+html body[data-melee-section='Endless Online'] .eo-task-setup :is(#eo-profile,#eo-error){font:14px/1.4 MeleeSIS,sans-serif;margin:8px 0 0}
+html body[data-melee-section='Endless Online'] .eo-task-setup :is(#eo-profile,#eo-error):empty{display:none}
+html body[data-melee-section='Endless Online'] .eo-run-panel{
+ display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;overflow:hidden;
+ border:1px solid #95a3b2;background:#060d19;box-shadow:inset 0 0 0 2px #283645;
+}
+html body[data-melee-section='Endless Online'] .eo-run-panel>h3{
+ flex:none;margin:0;padding:9px 14px;border-bottom:1px solid #95a3b2;
+ background:linear-gradient(110deg,#414e5d,#172231);color:#f0d27b;font:23px/1.15 MeleeMenu,sans-serif;
+}
+html body[data-melee-section='Endless Online'] .eo-run-panel #eo-job{
+ flex:none;min-width:0;margin:0;padding:10px 14px;border-bottom:1px solid #7a8b9c55;
+ color:#d3dce7;font:14px/1.4 system-ui,sans-serif;overflow-wrap:anywhere;
+}
+html body[data-melee-section='Endless Online'] .eo-run-panel #eo-output{
+ display:block;flex:1;min-height:0;max-height:none;width:100%;margin:0;padding:12px 14px;
+ overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;
+ border:0;border-radius:0;background:#030914;color:#d4deea;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+ scrollbar-width:thin;outline-offset:-3px;
+}
+html body[data-melee-section='Endless Online'] .eo-run-panel[hidden]{display:none!important}
+html body[data-melee-section='Endless Online'] #screen-actions .playtest-controls[data-task-tool='market']{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='run'] #eo-task-run-form{width:100%;max-width:none;margin:0}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='market'] .eo-task-setup{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='market'] .eo-task-switch{flex:none;margin-bottom:10px}
+html body[data-melee-section='Endless Online'] #eo-auction{
+ display:grid;flex:1;min-height:0;grid-template-columns:minmax(240px,300px) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);
+ grid-template-areas:'controls results' 'filter results' 'status results' 'review results';gap:12px 24px;
+}
+html body[data-melee-section='Endless Online'] #eo-auction-form{grid-area:controls;align-self:start}
+html body[data-melee-section='Endless Online'] #eo-auction-search{grid-area:filter}
+html body[data-melee-section='Endless Online'] #eo-auction-status{grid-area:status;margin:0;align-self:start}
+html body[data-melee-section='Endless Online'] #eo-auction-review{grid-area:review;align-self:start}
+html body[data-melee-section='Endless Online'] #eo-auction #eo-market-results{grid-area:results;display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;gap:12px}
+html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-results{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));align-content:start;gap:0 18px;max-height:none;min-height:0;overflow:auto;align-self:stretch}
+/* Buy and Sell share toolbar slots. Sell adds two summary sections above inventory. */
+@media(min-width:801px){
+ html body[data-melee-section='Endless Online'] #eo-auction{
+  grid-template-columns:minmax(230px,min(26vw,360px)) minmax(0,1fr) max-content;
+  grid-template-areas:'controls filter balance' 'status status status' 'review review review' 'results results results';
+  grid-template-rows:auto auto auto minmax(0,1fr);
+  gap:0 20px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form{
+  display:flex;align-self:start;align-items:stretch;margin:0;min-width:0;max-width:none;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form>label{
+  flex:1;min-width:0;grid-template-columns:auto minmax(0,1fr);gap:10px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form select{min-height:36px}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-search{position:relative}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-search label{
+  position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-search input{min-height:50px}
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-balance{
+  grid-area:balance;align-self:start;align-items:center;min-height:50px;margin:0;white-space:nowrap;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-status:not(:empty),
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-market-results{
+  margin-top:12px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction:has(#eo-auction-owned:not([hidden])) #eo-market-results{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);gap:8px 20px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-owned{grid-column:1}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-collections{
+  grid-column:2;min-height:0;max-height:none;border-inline-start:1px solid #8aa6c45c;padding-inline-start:18px;overflow:visible;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction :is(#eo-auction-owned-rows,#eo-auction-collection-rows){
+  grid-template-columns:1fr;max-height:clamp(84px,23vh,176px);overflow:auto;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction:has(#eo-auction-owned:not([hidden])) #eo-auction-results{
+  grid-column:1/-1;grid-row:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+ }
+}
+@media(max-width:800px){
+ html body[data-melee-section='Endless Online'] #screen-actions{padding:2px}
+ html body[data-melee-section='Endless Online'] #screen-actions .playtest-controls{grid-template-columns:minmax(0,1fr);grid-template-rows:max-content minmax(100px,1fr);gap:10px;padding:0!important}
+ html body[data-melee-section='Endless Online'] .eo-task-setup{min-height:max-content;overflow:visible;padding:0}
+ html body[data-melee-section='Endless Online'] #eo-auction{display:flex;flex-direction:column;gap:8px;overflow:auto}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-market-results{flex:1;min-height:180px;overflow:auto}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-results:not(:empty){flex:1;max-height:none;min-height:100px}
+ html body[data-melee-section='Endless Online'] #eo-auction-form{align-self:stretch;width:100%;box-sizing:border-box;flex:none}
+ html body[data-melee-section='Endless Online'] #eo-auction>:is(#eo-auction-status,#eo-auction-search,#eo-auction-review){flex:none}
+ html body[data-melee-section='Endless Online'] .eo-task-note{margin-bottom:6px;font:13px/1.35 system-ui,sans-serif}
+ html body[data-melee-section='Endless Online'] .eo-task-setup .eo-controls{gap:5px!important}
+ html body[data-melee-section='Endless Online'] .eo-task-setup .eo-controls label{padding-block:3px}
+ html body[data-melee-section='Endless Online'] .eo-task-setup .chat-actions{margin-top:5px}
+ html body[data-melee-section='Endless Online'] .eo-run-panel>h3{font-size:20px;padding:7px 10px}
+ html body[data-melee-section='Endless Online'] .eo-run-panel #eo-job{font-size:13px;padding:7px 10px}
+ html body[data-melee-section='Endless Online'] .eo-run-panel #eo-output{padding:9px 10px;font-size:12px}
+}
+@media(max-width:800px) and (max-height:700px){
+ html body[data-melee-section='Endless Online'] #screen-actions{overflow:auto}
+ html body[data-melee-section='Endless Online'] #screen-actions .playtest-controls{height:auto;overflow:visible;grid-template-rows:auto 200px}
+}
+
+/* Hunt membership is contextual to the chosen hunt, never inferred from its map. */
+html body[data-melee-section='Endless Online'] #eo-hunt-membership{margin:10px 0 0;padding:8px 10px;border-left:2px solid #b18c48;background:#0b1523}
+html body[data-melee-section='Endless Online'] #eo-hunt-membership:empty{display:none}
+html body[data-melee-section='Endless Online'] #eo-hunt-membership p{margin:0;font:14px/1.5 system-ui,sans-serif;color:#bdc8d8;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] #eo-hunt-membership strong{font-weight:600;color:#e1bd65}
+
+html body[data-melee-section='Endless Online'] .eo-controls>#eo-hunt-membership{margin:0 10px 2px}
+
+/* Drafts expand independently of the conversation's local scroll area. */
+html body .llm-form textarea,html body .chat-prompt textarea{box-sizing:border-box;display:block;width:100%;min-height:64px;max-height:none;resize:none!important;overflow-y:hidden;line-height:24px;}
+/* The two Codex chats share one compact composer surface. */
+html body #chat-form.chat-composer{
+ flex-shrink:0;display:grid;min-width:0;padding:4px 8px;
+ border:1px solid #6171b7;border-radius:10px;background:#101a3a;
+}
+html body #chat-form.chat-composer:focus-within{border-color:#e4c255}
+html body #chat-form.chat-composer #chat-input{
+ box-sizing:border-box;display:block;width:100%;height:auto;min-height:34px;max-height:none;
+ padding:6px 4px;margin:0;resize:none;overflow-y:hidden;line-height:22px;
+ border:0;outline:0;background:transparent;color:var(--hub-text);
+}
+html body .chat-composer-tools{
+ display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;
+ padding-left:4px;
+}
+html body #chat-model{
+ min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+ color:var(--hub-muted);font:500 12px/1.2 system-ui,sans-serif;
+}
+/* Compact main-menu rail: keep original circular end, artwork and lettering. */
+html body .chat-composer-tools #chat-send.chat-send-rail{flex:0 0 144px;width:144px!important;min-width:144px;min-height:44px;height:44px;box-sizing:border-box;padding:6px 34px 6px 20px;font-size:20px}
+
+/* Auction uses the existing task setup column and leaves the run console visible. */
+html body[data-melee-section='Endless Online'] .eo-task-switch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px;padding:0}
+html body[data-melee-section='Endless Online'] .eo-task-switch>.hub-utility-tool{font-size:16px!important;padding-inline:10px!important}
+html body[data-melee-section='Endless Online'] #eo-auction input{width:100%;min-width:0;padding:6px;box-sizing:border-box}
+html body[data-melee-section='Endless Online'] #eo-auction :is(p,label,li){font:14px/1.4 system-ui,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-auction [hidden]{display:none!important}
+html body[data-melee-section='Endless Online'] #eo-auction-results{margin:0;padding:0;list-style:none}
+html body[data-melee-section='Endless Online'] #eo-auction-results:not(:empty){max-height:200px;overflow:auto;overscroll-behavior:contain}
+html body[data-melee-section='Endless Online'] #eo-auction-results li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid #8aa6c45c;min-height:44px;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] #eo-auction-results button{flex-shrink:0;font-size:15px!important}
+html body[data-melee-section='Endless Online'] #eo-auction-review{border-top:1px solid #95a3b2;padding-top:6px}
+
+html body[data-melee-section='Endless Online'] #eo-auction-item-field>label{display:block;padding:3px 0;background:none;border:0;clip-path:none;font:14px/1.4 system-ui,sans-serif!important}
+html body[data-melee-section='Endless Online'] #eo-auction-matches{list-style:none;margin:0;padding:0;min-height:0;flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));align-content:start;gap:8px;overflow:auto;overscroll-behavior:contain}
+html body[data-melee-section='Endless Online'] #eo-auction-matches button{
+ width:100%;min-height:44px;text-align:left;border-radius:0;overflow-wrap:anywhere
+}
+html body[data-melee-section='Endless Online'] #eo-auction-search-status:empty{display:none}
+
+/* Shared Codex activity transcript: generic and EO chat, screenshot reference 2026-12-02. */
+html body #chat-messages .chat-activity{display:flex;align-items:flex-start;gap:10px;margin:10px 0;padding:0 2px;color:#a3a6af;font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:400;font-style:normal;line-height:1.6;text-shadow:none;border:0;background:none;overflow-wrap:anywhere}
+html body #chat-messages .chat-activity svg{display:block;flex:0 0 18px;width:18px;height:18px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+html body #chat-messages .chat-activity[data-state="running"]{color:#bac0ce}
+html body #chat-messages .chat-activity[data-state="failed"]{color:#e7a9a0}
+html body #chat-messages .chat-activity+.chat-message{margin-top:20px}
+
+/* Original EO inventory art; shared by matches, result rows and reviews. */
+html body[data-melee-section='Endless Online'] .eo-item-icon{width:32px;height:32px;object-fit:contain;flex:0 0 32px;vertical-align:middle;margin:0;filter:none}
+html body[data-melee-section='Endless Online'] .eo-item-label{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+html body[data-melee-section='Endless Online'] .eo-item-label>span{min-width:0;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] .eo-listing-group>span{display:grid;gap:3px}
+html body[data-melee-section='Endless Online'] .eo-listing-group strong{font:16px/1.25 MeleeSIS,sans-serif}
+html body[data-melee-section='Endless Online'] .eo-listing-group small{color:#b9c3d3;font:13px/1.35 MeleeSIS,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-auction-review-text{display:flex;gap:8px;align-items:center}
+html body[data-melee-section='Endless Online'] #eo-auction-matches button{display:flex;gap:8px;align-items:center}
+html body[data-melee-section='Endless Online'] #eo-auction-sell-filter>label{display:block;background:none;padding:3px 0;font:14px/1.4 system-ui,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-auction-sell-search{width:100%;box-sizing:border-box}
+html body[data-melee-section='Endless Online'] #eo-auction-filter-status{margin:4px 0;font:14px/1.4 system-ui,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-auction-filter-status:empty{display:none}
+
+/* The market's initial state is useful: inventory on Sell, item choices on Buy. */
+html body[data-melee-section='Endless Online'] #eo-auction-buy-catalog{display:flex;flex:1;min-height:0;flex-direction:column;gap:10px}
+html body[data-melee-section='Endless Online'] .eo-market-heading{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+html body[data-melee-section='Endless Online'] .eo-market-heading h3{margin:0;font:20px/1.3 MeleeMenu,sans-serif;color:#f0d27b}
+html body[data-melee-section='Endless Online'] .eo-market-heading>span{font:14px/1.4 system-ui,sans-serif;color:#bfcadd}
+html body[data-melee-section='Endless Online'] .eo-market-pages{display:flex;gap:12px;align-items:center;justify-content:center;flex:none}
+html body[data-melee-section='Endless Online'] #eo-auction-owned{flex:none;border-bottom:1px solid #8aa6c45c;padding-bottom:10px}
+html body[data-melee-section='Endless Online'] #eo-auction-owned-rows{max-height:min(30vh,240px);overflow:auto}
+html body[data-melee-section='Endless Online'] :is(#eo-auction-owned-rows,#eo-auction-collection-rows){list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px}
+html body[data-melee-section='Endless Online'] :is(#eo-auction-owned-rows,#eo-auction-collection-rows) li{padding:5px 0}
+html body[data-melee-section='Endless Online'] #eo-auction-matches button>span{min-width:0;overflow-wrap:anywhere}
+
+html body[data-melee-section='Endless Online'] #eo-auction-matches button{font:15px/1.3 MeleeMenu,sans-serif!important;min-width:0;width:100%!important;box-sizing:border-box;padding:7px 10px}
+
+/* Collection groups share the market header and row alignment. */
+html body[data-melee-section='Endless Online'] #eo-auction-collections{flex:0 1 auto;min-height:90px;max-height:40%;overflow:auto;border-bottom:1px solid #8aa6c45c;padding-bottom:10px}
+html body[data-melee-section='Endless Online'] #eo-auction-collection-rows li{display:flex;align-items:center;justify-content:space-between;gap:10px}
+html body[data-melee-section='Endless Online'] #eo-auction-collections .eo-market-heading{align-items:center;flex-wrap:wrap}
+html body[data-melee-section='Endless Online'] .eo-collection-actions{display:flex;flex-wrap:wrap;gap:4px 8px}
+.eo-collection-heading{display:inline-flex;align-items:center;gap:8px}
+.eo-collection-spinner{width:.75em;height:.75em;border:2px solid #f0d27b55;border-top-color:#f0d27b;border-radius:50%;animation:eo-collection-spin .7s linear infinite}
+.eo-collection-spinner[hidden]{display:none}
+@keyframes eo-collection-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.eo-collection-spinner{animation:none}}
+
+html body[data-melee-section='Endless Online'] :is(#eo-auction-owned-status,#eo-auction-collections-status):empty{display:none}
+
+/* Icon-rich hunt choices retain the existing select as the form value/fallback. */
+html body[data-melee-section='Endless Online'] :is(#eo-target,#eo-hunt-picker)[hidden]{display:none!important}
+html body[data-melee-section='Endless Online'] #eo-hunt-picker{display:flex;align-items:center;gap:10px;width:100%!important;min-width:0;min-height:54px;box-sizing:border-box;text-align:left;font-size:17px!important;padding:5px 12px!important}
+html body[data-melee-section='Endless Online'] .eo-hunt-icon{width:44px;height:44px;flex:0 0 44px;object-fit:contain;filter:none}
+html body[data-melee-section='Endless Online'] #eo-hunt-picker>span{min-width:0;flex:1;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] #eo-hunt-picker::after{content:'▾';margin-left:auto}
+html body[data-melee-section='Endless Online'] #eo-hunt-dialog{color:#e2e8f0;background:#081523;border:2px solid #9aa7b2;border-radius:0;padding:16px;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - 40px);box-sizing:border-box;overflow:auto}
+html body[data-melee-section='Endless Online'] #eo-hunt-dialog::backdrop{background:#020815c9}
+html body[data-melee-section='Endless Online'] .eo-hunt-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+html body[data-melee-section='Endless Online'] .eo-hunt-dialog-heading h2{margin:0;color:#f0d27b;font:24px/1.2 MeleeMenu,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-hunt-choices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html body[data-melee-section='Endless Online'] #eo-hunt-choices button{width:100%!important;box-sizing:border-box;display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;padding:6px 12px!important;font-size:17px!important}
+html body[data-melee-section='Endless Online'] #eo-hunt-choices button>span{min-width:0;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] .eo-task-setup>nav.eo-task-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:660px;gap:12px}
+html body[data-melee-section='Endless Online'] .eo-task-setup>nav.eo-task-switch>button{min-width:0;width:100%!important;box-sizing:border-box;padding-inline:18px!important;font-size:18px!important}
+@media(max-width:600px){
+ html body[data-melee-section='Endless Online'] #eo-hunt-choices{grid-template-columns:minmax(0,1fr)}
+ html body[data-melee-section='Endless Online'] .eo-task-setup>nav.eo-task-switch{
+  grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:8px;
+ }
+ html body[data-melee-section='Endless Online'] .eo-task-setup>nav.eo-task-switch>button{
+  font-size:clamp(13px,3.8vw,16px)!important;padding-inline:8px!important;
+ }
+}
+
+/* Actions keeps one mounted workspace; chat and market occupy its full body. */
+html body[data-melee-section='Endless Online'] #screen-actions .playtest-controls[data-task-tool='codex']{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%;overflow:hidden}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='codex'] .eo-task-setup{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='codex'] .eo-task-switch{flex:none}
+html body[data-melee-section='Endless Online'] .eo-task-setup #chat{flex:1;min-height:0;margin:0;display:flex;flex-direction:column;overflow:hidden}
+html body[data-melee-section='Endless Online'] .eo-task-setup #chat[hidden]{display:none!important}
+html body[data-melee-section='Endless Online'] .eo-task-setup #chat .chat-panel{flex:1;min-height:0;height:auto}
+/* Embedded chat owns the remaining height; no inherited heading spacer. */
+html body[data-melee-section='Endless Online'] .eo-task-setup #chat>.section-title{margin:0;padding:0 0 4px;min-height:0}
+html body[data-melee-section='Endless Online'] .eo-task-setup #chat>.section-title:has(#chat-status[hidden]){display:none}
+html body[data-melee-section='Endless Online'] .playtest-controls[data-task-tool='codex'] .eo-task-switch{margin-bottom:6px}
+html body[data-melee-section='Endless Online'] #screen-actions:has([data-task-tool='codex']){padding-block:0}
+
+
+/* Activity uses the session tray; the game image and HUD remain unobstructed. */
+html body[data-melee-section='Endless Online'] .eo-activity{display:block;flex:none;padding:3px 4px;margin:0 0 5px;text-transform:none}
+html body[data-melee-section='Endless Online'] #eo-activity-current{display:block;flex:1;min-width:0;margin-left:auto;text-align:left;color:#d4deea;font:14px/1.4 MeleeSIS,sans-serif;overflow-wrap:anywhere}
+html body[data-melee-section='Endless Online'] #eo-activity-summary{margin:4px 0 0;color:#d4deea;font:12px/1.45 MeleeSIS,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+/* Desktop badge and activity share the tray's reserved header row. */
+@media(min-width:900px){
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar>.eo-activity{position:absolute;top:0;right:10px;left:184px;height:30px;display:flex;align-items:center;justify-content:flex-end;padding:0;margin:0}
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar #eo-activity-current{text-align:right;line-height:1.1}
+}
+
+html body[data-melee-section='Endless Online'] #eo-activity-timing-note{margin:0 0 6px;font:14px/1.4 MeleeSIS,sans-serif;color:#b9c3d3}
+html body[data-melee-section='Endless Online'] #eo-activity-times{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;margin:0;font:14px/1.4 MeleeSIS,sans-serif}
+html body[data-melee-section='Endless Online'] #eo-activity-times>div{display:flex;justify-content:space-between;gap:8px;min-width:0}
+html body[data-melee-section='Endless Online'] #eo-activity-times dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+html body[data-melee-section='Endless Online'] #eo-activity-timing-note:empty{display:none}
+html body[data-melee-section='Endless Online'] #eo-session-data>.eo-breakdowns{flex:none;min-height:0;margin:0 0 8px}
+html body[data-melee-section='Endless Online'] #eo-session-data>.eo-breakdowns>section{padding:0 4px;max-height:160px;overflow:auto}
+html body[data-melee-section='Endless Online'] #eo-session-data>.eo-breakdowns h3{margin:4px 0;font-size:16px}
+html body[data-melee-section='Endless Online'] #eo-loot :is(th,td){padding:4px;font:14px/1.4 MeleeSIS,sans-serif}
+
+html body[data-melee-section='Endless Online'] #eo-activity-times>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:2px 0}
+html body[data-melee-section='Endless Online'] #eo-activity-times dd{text-align:right}
+html body[data-melee-section='Endless Online'] .eo-extra-content{padding-top:4px}
+/* Keep the full metrics → drops → duration hierarchy compact in the tray. */
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-metrics{margin:0;gap:4px 12px;padding:2px 4px}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-metrics>div{padding:2px 0}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-metrics dd{margin:2px 0 0;line-height:1.1}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-extra-content{gap:0;padding:0 4px}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar #eo-activity-times{gap:0}
+@media(max-width:899px){
+ html body[data-melee-section='Endless Online'] .eo-watch-sidebar #eo-session-data{max-height:min(52dvh,400px)}
+}
+html body[data-melee-section='Endless Online'] #eo-activity-times>div{padding:0;line-height:1.2}
+html body[data-melee-section='Endless Online'] .eo-watch-sidebar .eo-metrics dt{line-height:1.2}
+
+
+/* Market balance shares the session's Melee label/value typography. */
+html body[data-melee-section='Endless Online'] .eo-market-balance{display:flex;align-items:baseline;justify-content:flex-end;gap:10px;margin:4px 0 10px;font:16px/1.3 MeleeSIS,sans-serif}
+html body[data-melee-section='Endless Online'] .eo-market-balance strong{font:22px/1.2 MeleeMenu,sans-serif;color:#f2d56c;font-variant-numeric:tabular-nums}
+
+/* Compact sale notices on existing Melee navigation. */
+html body[data-melee-section='Endless Online'] :is(#eo-actions-tab,#eo-task-market)>.eo-market-badge{
+ position:absolute;z-index:2;right:4px;top:0;display:grid;place-items:center;
+ min-width:20px;height:20px;padding-inline:4px;box-sizing:border-box;
+ border:1px solid #ffd575;border-radius:50%;background:radial-gradient(circle at 35% 27%,#9e392e,#50141a 75%);
+ color:#fff1aa;font:13px/1 MeleeSIS,sans-serif;text-shadow:none;pointer-events:none;
+}
+html body[data-melee-section='Endless Online'] .eo-market-badge[hidden]{display:none!important}
+html body[data-melee-section='Endless Online'] #eo-actions-tab>.eo-market-badge{right:auto;left:calc(50% + 3em)}
+
+/* Keep review and short progress messages from moving inventory under the pointer. */
+html body[data-melee-section='Endless Online'] #eo-auction{position:relative}
+html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-status,
+html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-status:not(:empty){
+ display:block;min-height:1.5em;margin:4px 0 0;
+}
+html body[data-melee-section='Endless Online'] #eo-review-dialog{
+ position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);
+ padding:0;box-sizing:border-box;overflow:auto;color:#d6ddeb;background:#0b1424;border:1px solid #95a3b2;box-shadow:0 12px 36px #0009;
+}
+#eo-review-dialog #eo-auction-review :is(p,label,input,select){font-family:MeleeSIS,sans-serif!important}
+#eo-review-dialog::backdrop{background:#010819aa}
+html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-review:not([hidden]){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:16px;border:none;
+}
+#eo-review-dialog :is(p,label,.eo-task-switch){grid-column:1/-1;margin:0;min-width:0}
+#eo-review-dialog #eo-auction-review-text{color:#f6d575;font-size:18px;line-height:1.25}
+#eo-review-dialog #eo-auction-review :is(input,select){display:block;margin-top:7px;width:100%;box-sizing:border-box;min-width:0}
+#eo-review-dialog .eo-task-switch{display:flex;justify-content:center;gap:8px}
+@media(min-width:470px){
+ #eo-review-dialog #eo-auction-quantity-field:not([hidden]),#eo-review-dialog #eo-auction-quantity-field:not([hidden])+#eo-auction-price-field{grid-column:auto}
+}
+
+/* Both market views use one stationary tool column and one scrolling item pane. */
+html body[data-melee-section='Endless Online'] .eo-market-sidebar{display:contents}
+@media(min-width:801px){
+ html body[data-melee-section='Endless Online'] #eo-auction{
+  grid-template-columns:clamp(288px,27%,390px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr);grid-template-areas:'tools items';gap:18px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar{
+  grid-area:tools;display:flex;flex-direction:column;gap:5px;min-height:0;overflow:auto;
+  padding-right:14px;border-right:1px solid #8aa6c45c;scrollbar-gutter:stable;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar>*{flex:none}
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-balance{
+  align-self:stretch;justify-content:space-between;min-height:0;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form{align-self:stretch}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-collections{
+  border-inline-start:0;padding-inline-start:0;max-height:none;overflow:visible;
+ }
+ /* Keep the controls visible while long lists share the remaining height. */
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar :is(#eo-auction-owned,#eo-auction-collections){
+  display:flex;flex-direction:column;flex:0 1 auto;min-height:min-content;padding-bottom:4px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar :is(#eo-auction-owned-rows,#eo-auction-collection-rows){
+  min-height:0;max-height:none;overflow:auto;flex:0 1 auto;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar :is(#eo-auction-owned-rows,#eo-auction-collection-rows):not(:empty){
+  min-height:54px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar :is(.eo-market-heading,p){
+  flex:none;margin-block:0;gap:4px 8px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar #eo-auction-status:empty{display:none}
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar #eo-auction-form>label{padding-block:3px}
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-sidebar #eo-auction-search input{min-height:42px}
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-collection-actions,
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-collections .eo-market-heading{flex-wrap:wrap}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-market-results,
+ html body[data-melee-section='Endless Online'] #eo-auction:has(#eo-auction-owned:not([hidden])) #eo-market-results{
+  grid-area:items;display:flex;flex-direction:column;margin-top:0;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-buy-catalog{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);align-items:center;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction .eo-market-pages{grid-column:2;grid-row:1;margin:0}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-matches{grid-column:1/-1;grid-row:2;align-self:stretch}
+}
+@media(max-width:800px){
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+ }
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-form>label{min-width:0}
+ html body[data-melee-section='Endless Online'] #eo-auction #eo-auction-collections{
+  flex:none;max-height:none;
+ }
+}
+/* Compact Melee utility tabs; full-size rails remain in task/section navigation. */
+#hub-mobile-tools{display:none}
+ html body .hub-utility-tool{
+  position:relative;isolation:isolate;display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;
+  min-width:0!important;width:auto!important;max-width:100%;height:44px;min-height:44px;
+  margin:0!important;padding:7px 15px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#e0b454!important;
+  font:20px/1.1 MeleeMenu,MeleeSIS,sans-serif!important;letter-spacing:0!important;
+  text-decoration:none;white-space:nowrap;filter:none!important;-webkit-text-stroke:0!important;
+ }
+ html body .hub-utility-tool::before{
+  content:'';position:absolute;inset:5px 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,#746039aa,#1e2736 30%,#090f1c);
+  border-block:1px solid #b08c4c88;
+  clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
+ }
+ /* Use the shared selection colors inside the angled surface, never a square outline. */
+ html body .hub-utility-tool:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed=true],[aria-current=page]){
+  color:#050500!important;outline:none!important;
+ }
+ html body .hub-utility-tool:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed=true],[aria-current=page])::before{
+  background:var(--hub-control-yellow,#ffca00);border-color:var(--hub-control-yellow,#ffca00);
+ }
+ html body .hub-utility-tool:focus-visible{text-decoration:underline!important;text-underline-offset:4px}
+ html body .hub-utility-tool>.hub-control-label{
+  display:inline;font:inherit!important;transform:none!important;text-shadow:none!important;filter:none!important;
+  -webkit-text-stroke:0!important;margin:0;white-space:nowrap;
+ }
+ html body .hub-utility-tool>:is(.native-button-art,.hub-control-art){display:none!important}
+
+
+/* An icon uses the same bevel and colors within a smaller visible surface. */
+html body .hub-utility-tool.hub-utility-icon{
+ flex:none;width:44px!important;min-width:44px!important;padding:0!important;
+}
+html body .hub-utility-tool.hub-utility-icon::before{
+ inset:9px 8px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+html body .hub-utility-tool.hub-utility-icon>svg{display:block;width:15px;height:15px}
+html body .hub-utility-tool.hub-utility-icon:focus-visible::after{
+ content:'';position:absolute;bottom:12px;width:12px;height:1px;background:currentColor;
+}
+
+@media(max-width:700px){
+/* Compact Melee utility tabs; full-size rails remain in task/section navigation. */
+#hub-mobile-tools{display:none}
+ html body .hub-nav-tab{
+  position:relative;isolation:isolate;display:inline-flex;flex:0 1 auto;align-items:center;justify-content:center;
+  min-width:0!important;width:auto!important;max-width:100%;height:44px;min-height:44px;
+  margin:0!important;padding:7px 15px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#e0b454!important;
+  font:20px/1.1 MeleeMenu,MeleeSIS,sans-serif!important;letter-spacing:0!important;
+  text-decoration:none;white-space:nowrap;filter:none!important;-webkit-text-stroke:0!important;
+ }
+ html body .hub-nav-tab::before{
+  content:'';position:absolute;inset:5px 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,#746039aa,#1e2736 30%,#090f1c);
+  border-block:1px solid #b08c4c88;
+  clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);
+ }
+ /* Use the shared selection colors inside the angled surface, never a square outline. */
+ html body .hub-nav-tab:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed=true],[aria-current=page]){
+  color:#050500!important;outline:none!important;
+ }
+ html body .hub-nav-tab:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed=true],[aria-current=page])::before{
+  background:var(--hub-control-yellow,#ffca00);border-color:var(--hub-control-yellow,#ffca00);
+ }
+ html body .hub-nav-tab:focus-visible{text-decoration:underline!important;text-underline-offset:4px}
+ html body .hub-nav-tab>.hub-control-label{
+  display:inline;font:inherit!important;transform:none!important;text-shadow:none!important;filter:none!important;
+  -webkit-text-stroke:0!important;margin:0;white-space:nowrap;
+ }
+ html body .hub-nav-tab>:is(.native-button-art,.hub-control-art){display:none!important}
+
+
+/* An icon uses the same bevel and colors within a smaller visible surface. */
+html body .hub-nav-tab.hub-utility-icon{
+ flex:none;width:44px!important;min-width:44px!important;padding:0!important;
+}
+html body .hub-nav-tab.hub-utility-icon::before{
+ inset:9px 8px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+html body .hub-nav-tab.hub-utility-icon>svg{display:block;width:15px;height:15px}
+html body .hub-nav-tab.hub-utility-icon:focus-visible::after{
+ content:'';position:absolute;bottom:12px;width:12px;height:1px;background:currentColor;
+}
+
+html body .hub-nav-tab{font-size:16px!important;padding-inline:10px!important}
+html body .hub-control.hub-nav-tab:not(.hub-compact):not(.melee-row)>.hub-control-label{transform:none!important}
+}
+/* BACK belongs to the scene header, rather than the bottom utility strip. */
+html body .hub-back-source{display:none!important}
+html body .hub-has-back{position:relative}
+html body a.melee-back{
+ position:absolute;top:-23px;right:6px;z-index:8;isolation:isolate;
+ display:flex;align-items:center;justify-content:center;width:126px;min-height:44px;height:44px;
+ box-sizing:border-box;margin:0;padding:4px 8px 4px 30px;border:0!important;border-radius:0!important;
+ background:transparent!important;color:var(--hub-control-yellow,#ffca00)!important;box-shadow:none!important;
+ font:20px/1 MeleeMenu,MeleeSIS,sans-serif;letter-spacing:.02em;text-decoration:none;outline:none;
+}
+html body .melee-back-art{position:absolute;inset:2px 0;width:100%;height:40px;z-index:-1;pointer-events:none}
+html body .melee-back .back-edge{fill:var(--hub-control-yellow,#ffca00)}
+html body .melee-back .back-face{fill:#030915}
+html body .melee-back .back-chevron{fill:#d63d32}
+html body .melee-back:is(:hover,:active,:focus-visible){color:#050500!important;text-decoration:none;outline:none}
+html body .melee-back:is(:hover,:active,:focus-visible) .back-face{fill:var(--hub-control-yellow,#ffca00)}
+html body .melee-back:focus-visible>span{text-decoration:underline;text-underline-offset:4px}
+html body .hub-has-back>.melee-scene-title{max-width:calc(100% - 130px)}
+html body .hub-has-back>.melee-scene-title>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:1}
+html body .hub-has-back>.melee-scene-title>strong{flex-shrink:0}
+html body[data-melee-section='Endless Online'] .hub-has-back>.melee-scene-title{max-width:100%;padding-right:140px;box-sizing:border-box}
+html body[data-melee-section='Endless Online'] a.melee-back{top:0}
+html body .codex-toolbar>a.melee-back{position:relative;top:auto;right:auto;flex:none;margin-left:auto;min-width:126px;padding:4px 8px 4px 30px}
+@media(max-width:700px){
+ html body a.melee-back{width:92px;font-size:17px;padding-left:25px;right:3px}
+ html body[data-melee-section='Endless Online'] a.melee-back{top:-5px}
+ html body .hub-has-back>.melee-scene-title{max-width:calc(100% - 95px)}
+ html body[data-melee-section='Endless Online'] .hub-has-back>.melee-scene-title{max-width:100%;padding-right:98px}
+ html body .codex-toolbar>a.melee-back{min-width:92px;width:92px;padding-left:25px}
+}
+
+html body .hub-back-source+.project-title{border-left:0!important;padding-left:0!important}
+
+/* No persistent brand/music bar: scene headings and BACK own navigation. */
+html body>header:has(.brand){display:none!important}
+html body{padding-top:max(12px,env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+html body .app-tabs>a.hub-control{grid-column:auto!important;grid-row:auto!important}
+
+html body>.home-computer{display:none!important}
+html body[data-active-view=home]>.home-computer{display:inline-flex!important;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:70}
+/* Shared shell contract: Investing, Spending, Stocks and Accounts use this exact grid. */
+html body #app-content.finance-shell{
+ --finance-frame-max:1560px;--finance-gap:16px;--finance-inset:18px;
+ display:flex!important;flex:1;flex-direction:column;gap:12px;box-sizing:border-box;
+ width:calc(100% - 32px);max-width:var(--finance-frame-max);margin:24px auto 8px!important;
+ padding:0 var(--finance-inset) 14px!important;min-height:0;overflow:visible!important;
+}
+html body .finance-shell-header{
+ display:grid;grid-template-columns:minmax(0,1fr) auto 126px;gap:12px;align-items:center;
+ flex:none;min-height:48px;margin-top:-24px;position:relative;z-index:3;
+}
+html body .finance-shell-header>.melee-scene-title{
+ grid-column:1;grid-row:1;min-width:0;max-width:100%!important;margin:0;min-height:44px;
+ font-size:28px;align-self:center;
+}
+html body .finance-shell-header>.melee-scene-title>strong{padding:6px 20px}
+html body .finance-shell-header>.melee-back{
+ position:relative;top:auto;right:auto;grid-column:3;grid-row:1;width:126px;
+}
+html body .finance-toolbar{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:44px;min-width:0}
+html body #app-content .finance-toolbar #spending-tools{margin:0;padding:0;border:0;background:none;display:flex;align-items:center;min-width:0}
+html body .finance-scope-controls form{display:flex;gap:8px;align-items:center;margin:0}
+html body .finance-scope-controls select{min-height:44px;max-width:100%;font-size:16px;padding:6px 10px}
+html body .finance-scope-controls label{font:14px MeleeSIS,sans-serif;color:var(--hub-muted)}
+html body .finance-toolbar .finance-refresh-slot{flex:none;min-width:150px}
+html body .app-tabs.finance-tabs{display:flex!important;flex-wrap:nowrap!important;gap:16px;justify-content:center;margin:0!important;padding:8px 16px!important;background:#08112ae8;border-bottom:2px solid #5363b3;backdrop-filter:none}
+html body #app-content.finance-shell>.finance-body{
+ display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+ gap:var(--finance-gap);flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;overflow:hidden;box-sizing:border-box;
+}
+html body #app-content .finance-body>.screen-stack{grid-column:1;grid-row:2;min-width:0;min-height:0;overflow:hidden}
+html body #app-content .finance-body>.screen-nav{
+ grid-column:1;grid-row:1;display:flex;flex-direction:row;align-self:start;min-width:0;
+ width:100%;box-sizing:border-box;margin:0;padding:0;gap:0;border:2px solid #779bc4;background:#03071585;box-shadow:0 0 0 4px #101c3d;
+}
+html body #app-content .finance-body>.screen-nav::before{display:none}
+html body #app-content .finance-body>.screen-nav>.section-picker{display:none;align-items:center;width:100%;gap:10px;font-size:14px}
+html body #app-content .section-picker select{flex:1;min-width:0;min-height:44px}
+html body #app-content .finance-body>.screen-nav>button{display:block;flex:1!important;min-width:0;width:auto!important;text-align:left;clip-path:none!important}
+/* Separate whole section cells, in addition to their internal number gutters. */
+html body #app-content .finance-body>.screen-nav>button+button{border-left:2px solid #a3bada!important}
+html body #app-content .finance-body .app-screen:not([hidden]){display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+html body #app-content .finance-body .finance-panel{
+ flex:1;min-height:0;max-height:100%;margin:0;padding:12px!important;border:1px solid #7692b780!important;border-radius:0!important;
+ background:#030817db!important;box-shadow:none!important;overflow:auto;scrollbar-width:thin;
+}
+html body #app-content .finance-panel>summary{display:none}
+html body #app-content .finance-body :is(.investment-heading){display:none}
+/* Configuration changes its palette/content, not its outer geometry or navigation. */
+html body[data-melee-scene=options] .finance-body .finance-panel{border-color:#9b8e7480!important;background:#090e1cc9!important}
+@media(max-width:1099px){
+ html body #app-content.finance-shell>.finance-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px}
+ html body #app-content .finance-body>.screen-nav{grid-column:1;grid-row:1;border:0;box-shadow:none;background:none}
+ html body #app-content .finance-body>.screen-nav::before,html body #app-content .finance-body>.screen-nav>button{display:none}
+ html body #app-content .finance-body>.screen-nav>.section-picker{display:flex;margin:0;min-height:44px}
+ html body #app-content .finance-body>.screen-stack{grid-column:1;grid-row:2}
+}
+@media(max-width:700px){
+ html body #app-content.finance-shell{--finance-inset:10px;width:calc(100% - 16px)!important;min-width:0!important;max-width:calc(100% - 16px);align-self:center;gap:8px;padding-bottom:8px!important}
+ html body .finance-shell-header{grid-template-columns:minmax(0,1fr) 92px;grid-template-rows:44px 44px;gap:4px 8px}
+ html body .finance-shell-header>.melee-scene-title{font-size:20px}
+ html body .finance-shell-header>.melee-scene-title>span{padding-right:8px}
+ html body .finance-shell-header>.melee-scene-title>strong{font-size:20px;padding:5px 9px}
+ html body .finance-shell-header>.melee-back{grid-column:2;width:92px}
+ html body .finance-toolbar{grid-column:1/-1;grid-row:2;gap:8px}
+ html body .app-tabs.finance-tabs{gap:4px;padding:6px 10px!important}
+ html body .app-tabs.finance-tabs>a.hub-control:not(.hub-compact){flex:1;min-width:0;width:auto;padding-inline:10px 27px}
+ html body #app-content .finance-body .finance-panel{padding:8px!important}
+}
+
+@media(max-width:360px){
+ html body .finance-shell-header>.melee-scene-title,html body .finance-shell-header>.melee-scene-title>strong{font-size:17px}
+ html body .finance-shell-header>.melee-scene-title>span{padding-right:4px}
+ html body .finance-shell-header>.melee-scene-title>strong{padding-inline:6px}
+}
+
+/* Refresh and its feedback are part of the shared shell action slot. */
+html body .finance-refresh-slot{flex:0 0 150px;display:grid;place-items:center;min-height:44px}
+html body .finance-refresh-slot form{margin:0}
+html body .finance-refresh-slot .finance-refresh-button{box-sizing:border-box;width:150px;min-width:150px;height:44px;min-height:44px;margin:0;padding:6px 34px 6px 20px;font:20px/1.1 MeleeMenu,MeleeSIS,sans-serif}
+html body .finance-refresh-feedback:empty,html body .finance-refresh-feedback:has(>[role=status]:empty){display:none}
+html body .finance-refresh-feedback{width:100%;max-width:1560px;box-sizing:border-box;margin:0 auto;padding:0 16px;text-align:right;color:var(--hub-muted)}
+
+/* Sibling navigation preserves shell geometry, brightness and control identity. */
+html body #app-content.finance-shell[aria-busy=true]{opacity:1;pointer-events:auto}
+html body #app-content.finance-shell[aria-busy=true]>.finance-body{pointer-events:none}
+html body .navigation-status{position:fixed;right:16px;bottom:16px;z-index:90;max-width:min(460px,calc(100% - 32px));margin:0;padding:8px 12px;background:#08112af5;color:#e3d391;border:1px solid #8c7948;pointer-events:none;font:14px/1.4 system-ui,sans-serif}
+html body .navigation-status:empty{display:none}
+html body .navigation-status[data-state=loading]{animation:finance-status-reveal 1ms step-end 200ms both}
+html body .navigation-status[data-state=error]{color:#ffb3a9;border-color:#a75656}
+@keyframes finance-status-reveal{from{opacity:0}to{opacity:1}}
+:root:has(.finance-shell){view-transition-name:none}
+:root:has(.finance-shell)::view-transition{pointer-events:none}
+.finance-shell>.finance-body{view-transition-name:finance-content}
+::view-transition-group(finance-content){animation:none}
+::view-transition-old(finance-content){animation:finance-content-out 120ms ease-out both;mix-blend-mode:normal}
+::view-transition-new(finance-content){animation:finance-content-in 120ms ease-out both;mix-blend-mode:normal}
+@keyframes finance-content-out{to{opacity:0}}
+@keyframes finance-content-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html body .navigation-status[data-state=loading]{animation:none}
+ ::view-transition-old(finance-content),::view-transition-new(finance-content){animation:none}
+}
+
+/* Spend spare desktop room on readable controls and data, not a wide empty rail. */
+@media(min-width:1100px){
+ html body .app-tabs.finance-tabs>a.hub-control:not(.hub-compact){width:clamp(190px,17vw,240px);min-height:48px;font-size:24px}
+ html body #app-content.finance-shell{--finance-data-size:clamp(16px,1.15vw,18px)}
+ html body #app-content .finance-body :is(td,th,.account-line,.category-row){font-size:var(--finance-data-size)}
+ html body #app-content .finance-body h3{font-size:20px}
+}
+
+/* Portfolio is the subject: expand its existing panel and chart region. */
+@media(min-width:1100px){
+ html body #app-content #overview{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:14px!important}
+ html body #app-content #overview>div{flex:1;display:flex;flex-direction:column;min-height:0}
+ html body #app-content #overview>div>.grid{flex:1;align-content:start;gap:24px}
+ html body #app-content #overview .mover-row{font-size:var(--finance-data-size);line-height:1.3;padding:5px 8px!important}
+ html body #app-content #overview .movers-grid h3{font-size:20px;margin-block:10px}
+ html body #app-content #overview .portfolio-chart svg{width:100%;height:clamp(125px,20dvh,210px);max-height:none}
+ html body #app-content #overview :is(.chart-tip,.chart-method,small,#quote-status){font-size:14px}
+ html body #app-content #overview .big{font-size:clamp(32px,2.7vw,42px)}
+ html body #app-content #overview .movement-badge>b{font-size:22px}
+}
+
+/* A short desktop spends height on the same data, using a denser row rhythm. */
+@media(min-width:1100px) and (max-height:700px){
+ html body #app-content #overview .mover-row{font-size:15px;line-height:1.2;padding:2px 8px!important}
+ html body #app-content #overview .movers-grid h3{margin-block:6px;font-size:18px}
+ html body #app-content #overview .portfolio-chart svg{height:clamp(100px,16dvh,112px)}
+ html body #app-content #overview :is(.chart-tip,.chart-method,small,#quote-status){font-size:12px}
+}
+
+/* A single subject uses the same shell without a redundant section chooser. */
+html body #app-content .finance-body>.screen-nav[hidden]{display:none!important}
+html body #app-content .finance-body:has(>.screen-nav[hidden]){grid-template-rows:minmax(0,1fr)}
+html body #app-content .finance-body:has(>.screen-nav[hidden])>.screen-stack{grid-row:1}
+html body .finance-lookup-controls>label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html body .finance-lookup-controls{display:flex;align-items:center;gap:8px;margin:0;min-width:0}
+html body .finance-lookup-controls input{width:200px;min-width:0;min-height:44px;box-sizing:border-box;padding:8px 10px;font:16px MeleeSIS,sans-serif}
+html body .finance-lookup-controls>button{width:128px;min-width:128px;height:44px;padding:6px 29px 6px 18px;font-size:19px}
+@media(max-width:700px){
+ html body .app-tabs.finance-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px}
+ html body .app-tabs.finance-tabs>a.hub-control:not(.hub-compact){width:100%;box-sizing:border-box;min-height:44px}
+ html body .finance-toolbar:has(.finance-lookup-controls){display:flex;width:100%}
+ html body .finance-toolbar:has(.finance-lookup-controls) .finance-refresh-slot{display:none}
+ html body .finance-lookup-controls{gap:8px;flex:1}
+ html body .finance-lookup-controls input{flex:1;min-width:0;width:0}
+ html body .finance-lookup-controls>button{flex:0 0 150px;width:150px!important;min-width:150px!important;padding:6px 34px 6px 20px;font-size:18px}
+}
+/* Do not expose fallback geometry and then replace it with native geometry. */
+html:not([data-ui-ready]){background:#05091b;color-scheme:dark}
+html:not([data-ui-ready]) body{opacity:0;pointer-events:none;animation:hub-boot-failsafe 1ms step-end 2500ms forwards}
+html[data-ui-controller] body[data-active-view=home]:not([data-home-presentation]) main{visibility:hidden}
+html body[data-melee-presentation=fallback] .native-button-art{display:none!important}
+@keyframes hub-boot-failsafe{to{opacity:1;pointer-events:auto}}
+/* Original match-start artwork stays within the game; HUD and actions stay usable. */
+.melee-start-cue{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;overflow:hidden}
+.melee-start-cue[hidden]{display:none}
+.melee-start-cue canvas{display:block;width:min(100%,640px);height:auto;max-height:100%;aspect-ratio:4/3;object-fit:contain;image-rendering:auto}
+.melee-start-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.style-start-sample{position:relative;aspect-ratio:4/3;max-width:480px;width:100%;background:#080e24;overflow:hidden}
+
+/* A live start cue and stream placeholders are mutually exclusive. */
+.eo-viewer[data-start-cue=playing] :is(#eo-empty,#eo-status){display:none!important}

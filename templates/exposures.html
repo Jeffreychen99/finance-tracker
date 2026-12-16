@@ -1,0 +1,36 @@
+{% from 'ui.html' import donut,selection %}
+{% macro exposure_bar(name,value,color,reason='') %}
+<div class="exposure-row"><span class="exposure-label">{{name}}</span><b>{{'%.1f'|format(100*value/p.gross if p.gross else 0)}}%</b><small>{{'{:,.0f}'.format(value)}} {{p.currency}}</small><div class="bar" role="img" aria-label="{{name}}: {{'%.1f'|format(100*value/p.gross if p.gross else 0)}} percent of portfolio"><div class="fill" style="background:{{color}};width:{{100*value/p.gross if p.gross else 0}}%"></div></div>{% if reason %}<span class="exposure-reason">{{reason}}</span>{% endif %}</div>
+{% endmacro %}
+<link rel="stylesheet" href="{{asset_url('business_chart.css')}}">
+<details class="card" open id="exposures"><summary>Where your money is invested</summary><div class="exposure-grid">
+<details class="exposure-section exposure-sector" open data-default-open id="exposure-sector"><summary>Business areas</summary>
+{% if p.business_groups %}<div class="business-explorer" data-groups='{{p.business_chart_groups|tojson}}' data-total="{{p.gross}}">
+<div class="business-chart-side">{{donut('Business area allocation')}}
+</div>
+<div class="business-detail">{{selection()}}
+{% for group in p.business_groups %}<section class="business-panel" data-panel="{{loop.index0}}" {% if not loop.first %}hidden{% endif %} aria-label="{{group.name}} breakdown"><div class="parent-exposure">{{exposure_bar(group.name,group.value,group.color)}}</div><div class="child-exposures">{% for child in group.children %}<details class="subcategory-assets"><summary>{{exposure_bar(child.name,child.value,group.color,child.reason)}}</summary><div class="scroll"><table><thead><tr><th>Stock / asset</th><th class="n">Contribution · {{p.currency}}</th><th class="n">Portfolio</th></tr></thead><tbody>{% for asset in child.assets|default([]) %}<tr><td><b>{{asset.ticker if asset.ticker!='—' else asset.name}}</b>{% if asset.ticker!='—' and asset.name!=asset.ticker %}<small class="number-detail">{{asset.name}}</small>{% endif %}{% if asset.via %}<small class="number-detail">Through {{asset.via}} · estimated</small>{% elif asset.fund %}<small class="number-detail">Fund allocation · estimated</small>{% endif %}</td><td class="n">{{'{:,.2f}'.format(asset.value)}}</td><td class="n">{{'%.2f'|format(100*asset.value/p.gross if p.gross else 0)}}%</td></tr>{% else %}<tr><td colspan="3">Asset breakdown unavailable for this portion.</td></tr>{% endfor %}</tbody></table></div></details>{% endfor %}</div></section>{% endfor %}
+<small class="business-basis">All bars show a share of the whole portfolio.</small></div></div>{% else %}<p>No business area data yet.</p>{% endif %}
+{% if p.fund_sources %}<details><summary class="source-summary">Fund allocation sources</summary><ul>{% for source in p.fund_sources %}<li><a href="{{source.url}}" target="_blank" rel="noopener noreferrer">{{source.ticker}}</a> · {{source.as_of}}</li>{% endfor %}</ul></details>{% endif %}</details>
+{% set region_names={'US':'United States','China':'China, Hong Kong & Macao','Not applicable':'Not applicable (e.g. cash)','Global / mixed':'Mixed regions · not split','Unknown':'Unclassified'} %}
+{% from 'allocation_pie.html' import pie %}
+{% for dimension, title, center in [('asset','Asset types','Gross holdings'),('region','Regions','Gross holdings')] %}
+<details class="exposure-section exposure-{{dimension}}" open id="exposure-{{dimension}}">
+<summary>{{title}}</summary>
+{% set chart=allocation_chart(p.exposures[dimension]) %}
+{% if chart.total %}
+<div class="allocation-layout">
+{{pie(chart,center,p.currency)}}
+<div class="allocation-breakdown">
+<table class="allocation-table"><thead><tr><th>{{'Asset type' if dimension=='asset' else 'Region'}}</th><th class="n">Share</th><th class="n">Value · {{p.currency}}</th></tr></thead><tbody>
+{% for row in chart.rows %}
+<tr><td><i class="allocation-swatch" aria-hidden="true" style="--slice-color:{{row.color or '#64748b'}}"></i>{{region_names.get(row.name,row.name) if dimension=='region' else ('Unclassified' if row.name=='Unknown' else row.name)}}</td><td class="n">{{'%.1f'|format(row.share)}}%</td><td class="n">{{'{:,.0f}'.format(row.value)}}</td></tr>
+{% endfor %}
+</tbody></table>
+{% if dimension=='region' %}<p class="business-basis">Uses issuer country for stocks and saved classifications for funds. Mixed and unclassified positions stay separate. <a href="#holdings">Edit classifications in Holdings</a>.</p>{% endif %}
+</div></div>
+{% else %}<p>No holdings to chart.</p>{% endif %}
+</details>
+{% endfor %}
+{% include 'account_breakdown.html' %}
+</div></details><script src="{{asset_url('business_chart.js')}}" defer></script>

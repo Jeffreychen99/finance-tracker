@@ -1,0 +1,6 @@
+.app-tabs{display:flex;gap:6px;border-bottom:1px solid #cbd5e1;margin-bottom:24px!important;padding:0 4px}.app-tabs a{display:block;padding:12px 22px;text-decoration:none;border:1px solid transparent;border-radius:10px 10px 0 0;color:#64748b;font-weight:600}.app-tabs a[aria-current="page"]{color:#1d4ed8;background:white;border-color:#cbd5e1;border-bottom-color:white;margin-bottom:-1px}.app-tabs a:hover{background:#eaf0ff}
+body{margin:0!important;padding:0!important;max-width:none!important;background:#f6f7fb;color:#172033;font-family:system-ui,-apple-system,sans-serif}
+.app-tabs{position:sticky;top:0;z-index:20;background:#f6f7fb;margin:0!important;padding:10px max(12px,calc((100vw - 1180px)/2)) 0!important}
+.navigation-status{margin:0 auto;max-width:1180px;padding:0 20px}.navigation-status:empty{display:none}
+#app-content{min-height:70vh}#app-content[aria-busy=true]{opacity:.65;pointer-events:none}
+@media(max-width:450px){.app-tabs a{padding:12px 16px}}

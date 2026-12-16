@@ -1,0 +1,37 @@
+{% from 'editable_account.html' import editable_account %}<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connected accounts</title>
+
+<link rel="stylesheet" href="{{asset_url('connections.css')}}"></head>
+<body>{% include 'navigation.html' %}<h1>Connected accounts</h1>
+
+{% for group,title in [('transactions','Spending institutions'),('investments','Investment institutions')] %}<details style="background:white;border:1px solid #e5e7eb;border-radius:16px;padding:20px;margin:18px 0"><summary>{{title}}</summary><ul>{% for item in connected if group in item.products %}<li>{{item.name}} <button class="repair" data-item="{{item.id}}">Reconnect</button>{% if group=='investments' %} <button class="enable-investments" data-item="{{item.id}}">Enable investments</button>{% endif %}<ul>{% for account in named_accounts if account.item==item.id %}<li>{{editable_account(account,csrf)}}</li>{% endfor %}</ul></li>{% else %}<li>No institutions in this group yet.</li>{% endfor %}</ul>{% if group=='transactions' %}<button id="connect">Add spending institution</button>{% else %}<button id="connect-investments">Add investment institution</button>{% endif %}</details>{% endfor %}<div id="status" role="status"></div>{% include 'account_review.html' %}{% include 'backups.html' %}
+<script>{
+
+const statusBox=document.getElementById('status'), csrf={{csrf|tojson}};
+async function post(path,body){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-Token':csrf},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Request failed');return d;}
+function linkFailure(err,metadata={}){
+ const code=err?.error_code||metadata.error_code;
+ const type=err?.error_type||metadata.error_type;
+ const refs=[['Error',code],['Type',type],['Link session',metadata.link_session_id],['Request',err?.request_id||metadata.request_id]];
+ return ['Plaid could not complete authorization. The existing connection is preserved.',...refs.filter(([,v])=>v).map(([k,v])=>k+': '+v),'Use these references in Plaid Dashboard → Developers → Logs to investigate this attempt.'].join('\n');
+}
+async function connect(itemId,product="transactions"){
+ try{
+ statusBox.textContent='Opening Plaid…';
+ await Finance.loadScript('https://cdn.plaid.com/link/v2/stable/link-initialize.js');
+ const d=await post({{link_url|tojson}}, {item_id:itemId,product});
+ Plaid.create({token:d.link_token,onSuccess:async(public_token,metadata)=>{
+ try{const result=await post({{exchange_url|tojson}},{public_token,metadata,item_id:itemId});statusBox.textContent=result.message||'Connected. Use Refresh on the Spending or Investments page to fetch data.';if(!result.warning)Finance.page.timeout(()=>Finance.reload(),2500);}catch(e){statusBox.textContent=e.message;}
+ },onEvent:(eventName,metadata)=>{
+ if(eventName==='ERROR')statusBox.textContent=linkFailure(null,metadata);
+ },onExit:(err,metadata)=>{
+ if(err)statusBox.textContent=linkFailure(err,metadata);
+ else if(!statusBox.textContent.startsWith('Plaid could not complete'))statusBox.textContent='Connection cancelled.';
+ }}).open();
+ }catch(e){statusBox.textContent=e.message;}
+}
+document.getElementById('connect-investments').onclick=()=>connect(null,'investments');
+document.querySelectorAll('.enable-investments').forEach(b=>b.onclick=()=>connect(b.dataset.item,'investments'));
+document.getElementById('connect').onclick=()=>connect(null);
+document.querySelectorAll('.repair').forEach(b=>b.onclick=()=>connect(b.dataset.item));
+
+}</script></body></html>

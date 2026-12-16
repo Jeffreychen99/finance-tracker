@@ -1,0 +1,17 @@
+{% from 'feedback.html' import feedback_controls %}
+<div class="ai-review" data-month="{{ai_review.month}}" data-running="{{'true' if ai_review.running else 'false'}}">
+
+{% if ai_review.stale and ai_review.data %}<p>New data available. Refresh this review.</p>{% endif %}
+<form class="ai-refresh" method="post" action="/ai-review/refresh"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="month" value="{{ai_review.month}}"><button {% if ai_review.running or not ai_review.available %}disabled{% endif %}>{{'Reviewing…' if ai_review.running else 'Refresh AI review'}}</button> <span class="ai-status" role="status">{{ai_review.error}}</span></form>
+{% if not ai_review.available %}<p>Add OPENAI_API_KEY to ~/.env and restart the server to enable reviews.</p>{% endif %}
+{% if ai_review.data %}
+<h3>{{'Portfolio assessment' if action_tab=='investments' else 'Spending assessment'}}</h3>
+<ul class="review-assessment">{% for item in ai_review.data[action_tab] %}<li><b>{{item.title}}:</b> {{item.assessment}}</li>{% else %}<li>No material {{'investment' if action_tab=='investments' else 'spending'}} changes identified.</li>{% endfor %}</ul>
+{% for item in ai_review.data[action_tab] %}<details class="review-item"><summary>{{item.title}}</summary><p><b>{{item.action}}</b></p>
+{% if item.steps %}<ul>{% for step in item.steps %}<li>{{step}}</li>{% endfor %}</ul>{% elif action_tab=='investments' %}<p>Refresh this older review to generate concrete steps.</p>{% endif %}
+{% if item.sizing_example %}<p><b>Sell approximately {{item.sizing_example.shares}} shares of {{item.sizing_example.ticker}}</b> to reach the illustrative {{item.sizing_example.target_percent}}% target ({{'{:,.0f}'.format(item.sizing_example.amount)}} {{item.sizing_example.currency}}).</p><small>Scenario at {{item.sizing_example.price}} {{item.sizing_example.currency}} per share · {{item.sizing_example.date}}. Check current price, tax lots and account restrictions.</small>{% endif %}
+{{feedback_controls(item,action_tab,csrf,ai_review.month)}}</details>{% endfor %}
+{% else %}<p>Generate recommendations from your saved finances.</p>{% endif %}
+
+</div>
+<script src="{{asset_url('ai_review.js')}}" defer></script>

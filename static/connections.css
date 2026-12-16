@@ -1,0 +1,9 @@
+#app-content{font-family:system-ui;max-width:960px;margin:18px auto;padding:0 20px;background:#f6f7fb;color:#111827}
+button{padding:10px 16px;margin:8px 8px 8px 0;cursor:pointer}
+li{padding:8px}
+#status{white-space:pre-wrap}
+
+summary{cursor:pointer;font-weight:600}
+details details{margin:14px 0}
+label{display:inline-block;margin:7px}
+input,select{padding:7px;max-width:180px}

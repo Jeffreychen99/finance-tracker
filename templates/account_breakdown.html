@@ -1,0 +1,11 @@
+{% from 'editable_account.html' import editable_account %}
+{% from 'allocation_pie.html' import pie %}
+<details class="card" id="account-breakdown"><summary>By account</summary>
+{% set chart=account_allocation %}
+<div id="by-account" class="allocation-layout">
+{{pie(chart,'Positive account value',p.currency)}}
+<div class="allocation-breakdown">
+<ul class="allocation-account-list">{% for account in account_breakdown %}{% set slice=chart.rows[loop.index0] %}<li>
+<div class="account-line"><div class="allocation-account-name"><i class="allocation-swatch" aria-hidden="true" style="--slice-color:{{slice.color or '#64748b'}}"></i>{{editable_account(account,csrf,'/investments/')}}</div><span class="account-amounts"><small class="account-cash">Cash {{('0.0' if account.cash==0 else '{:,.0f}'.format(account.cash)) if account.cash is not none else 'unavailable'}} {{p.currency}}</small><b>{{'{:,.0f}'.format(account.value)}} {{p.currency}}</b>{% if account.daily_percent is not none %}<small title="Daily price movement estimate; {{'%.1f'|format(account.daily_coverage)}}% of account value covered. {{p.movement.as_of}}." class="{{'positive' if account.daily_percent>=0 else 'negative'}}">{{'0.0' if account.daily_percent==0 else '%+.2f'|format(account.daily_percent)}}%</small>{% else %}<small class="muted" title="Daily price movement unavailable">N/A</small>{% endif %}</span></div>{% if slice.color %}<small class="account-share">{{'%.1f'|format(slice.share)}}% of positive account value</small>{% else %}<small class="account-share">Outside the pie</small>{% endif %}
+</li>{% else %}<li>No accounts to chart.</li>{% endfor %}</ul>
+</div></div></details>
