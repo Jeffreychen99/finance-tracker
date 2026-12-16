@@ -1,0 +1,40 @@
+{
+  "id": "finances",
+  "title": "Finances",
+  "paths": [],
+  "prefix": "/finances",
+  "home": "/investments/#screen/overview",
+  "warm": "/investments/",
+  "aliases": [
+    "everyday",
+    "finance"
+  ],
+  "originKey": "financeURL",
+  "controller": "Finance",
+  "events": "finance",
+  "script": "/finances/static/tabs.js",
+  "entry": "../static/tabs.js",
+  "infrastructure": "theme/finance-shell.js",
+  "shortcuts": [
+    [
+      "Daily changes",
+      "/finances/investments/#screen/overview"
+    ],
+    [
+      "Spending",
+      "/finances/"
+    ],
+    [
+      "Accounts",
+      "/finances/connections/"
+    ]
+  ],
+  "build": {
+    "css": "../static/ui.css",
+    "theme": "theme/finance.css",
+    "extra": "theme/finance-shell.css"
+  },
+  "scene": "theme/scene.js",
+  "styles": "theme/integration.css",
+  "preview": "preview.svg"
+}

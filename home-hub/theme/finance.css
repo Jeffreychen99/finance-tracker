@@ -1,0 +1,194 @@
+/* Finance adapter: keep scope, numbers, chart colors and controls intact. */
+html body #app-content{background:transparent;color:var(--hub-text)}
+html body #app-content :is(.card,.number-dialog){background:#0b1430;border-color:#4b59b0;border-radius:7px;box-shadow:inset 0 0 0 3px #5260ac14}
+html body .card .card{background:#080f26}
+html body :is(.muted,small,th,.number-detail,.cash-total,.cash-aside,.business-selection,.exposure-reason,.spending-chart-note,.reimbursement-note,.mover-sector){color:#b2bddb}
+html body .pill{background:#1b2850;color:#dce2f6;border-radius:4px}
+html body .expense-breakdown{background:#080f26;border:1px solid #303d70}
+html body :is(.bar,.spend-track){background:#273459}
+html body :is(.positive,.account-cash,.cash-key){color:#94e0b3}
+html body :is(.negative,.error){color:#ffb3a9}
+html body :is(.over-budget,.warning){color:#f5d483}
+html body .warning{background:#2d2630;border:1px solid #a48b4e}
+html body .asset-key{color:#9cacff}
+html body .number-dialog{background:#0b1430;color:#f1efdf;border:2px solid #6171b7}
+html body .number-dialog::backdrop{background:#020615c9}
+html body .explain-number{background:transparent;border:0;color:inherit;box-shadow:none;min-height:0;padding:0}
+html body .explain-number:hover{background:#22305b;color:#ffe269}
+html body .category-toggle,html body .sort-column{background:transparent;color:#dfc66d;border-color:transparent;box-shadow:none}
+html body :is(.business-donut,.portfolio-chart) text{fill:#c5cdec}
+html body [style*="background:white"]{background:#0b1430!important;border-color:#4b59b0!important;color:#f1efdf}
+html body [style*="color:#64748b"]{color:#b2bddb!important}
+html body [style*="background:#e5e7eb"],html body [style*="background:#e2e8f0"]{background:#273459!important}
+html body .number-dialog th,html body .number-dialog td{border-color:#303d70}
+@media(max-width:600px){html body .app-tabs a{padding:12px 10px;font-size:14px}html body .card{padding:14px 12px}html body .app-tabs .hub-return{flex-basis:100%;padding:5px 10px;border:0}}
+html body button:not(.explain-number),html body input[type=submit],html body input[type=button]{background:#111b40;border-color:#6171c0;color:#eef0df;border-radius:5px;min-height:44px}
+html body button:not(.explain-number):hover:not(:disabled){background:#22305b;color:#ffe269;border-color:#d8ac42}
+html body #by-account .account-name-editor>button{color:#d9c878;background:transparent;box-shadow:none;border-color:transparent}
+html body .mover-row .mover-sector,html body .news-point summary .news-change{color:#b2bddb}
+html body :is(.business-explorer,.business-donut) text{fill:#c5cdec}
+html body .g{grid-template-columns:repeat(4,minmax(0,1fr))}html body .g>.card{min-width:0;box-sizing:border-box}html body .big{overflow-wrap:anywhere}
+@media(max-width:800px){html body .g{grid-template-columns:repeat(2,minmax(0,1fr))}html body .g .big{font-size:24px}}
+@media(max-width:360px){html body .g{grid-template-columns:1fr}}
+html body select{max-width:100%;box-sizing:border-box}
+@media(max-width:600px){html body #app-content table{display:block;max-width:100%;overflow-x:auto}html body #app-content header{flex-wrap:wrap;gap:12px}}
+/* Keep financial sections in focused screens with local list scrolling. */
+html body .finance-screen-host .app-screen>details{margin:0}
+html body .finance-screen-host .app-screen>details>summary{pointer-events:none;font-size:20px;list-style:none}
+html body .finance-screen-host .app-screen>details>summary::-webkit-details-marker{display:none}
+html body .finance-screen-host .app-screen>h1{font-size:27px;margin:0 0 10px}
+html body .finance-screen-host .app-screen>header{padding:0;background:transparent;border:0;margin:0 0 10px}
+html body .finance-screen-host .app-screen>header h1{font-size:27px;margin:0}
+html body .finance-screen-host .app-screen>form{margin:0 0 10px}
+html body #app-content .card{background:#0b173699}
+html body #app-content .card .card{background:#09132980}
+@media(max-width:600px){html body .finance-screen-host .app-screen>details{padding:12px}html body .section-picker{gap:8px}}
+
+/* Short section labels reserve the circular end of native menu controls. */
+html body #app-content .investment-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html body #app-content .investment-heading h1{font-size:25px;margin:0}
+
+html body #app-content #screen-screen-overview>#overview>summary{display:none}
+html body #app-content #overview>div{margin-top:12px}
+html body #app-content #quote-status{display:block;font-size:12px;margin-bottom:12px}
+html body #app-content .portfolio-chart .chart-tip{font-size:12px;font-weight:400}
+html body #app-content .chart-method,html body #app-content .value-scope{color:#b2bddb}
+@media(max-width:600px){
+ html body #app-content .investment-heading{flex-wrap:nowrap}
+ html body #app-content .investment-heading h1{font-size:23px}
+ html body #app-content .account-line{flex-wrap:wrap;gap:2px}
+ html body #app-content .account-line>.account-name-editor{flex-basis:100%}
+ html body #app-content .account-amounts{justify-content:space-between;width:100%}
+}
+
+
+html body #app-content #monthly-progress>div{margin-top:14px}
+html body #app-content #monthly-progress .g{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+html body #app-content #monthly-progress>div>details{margin:10px 0}
+html body #app-content #monthly-progress>div>details>summary{font-size:14px}
+html body #app-content #overview .portfolio-chart svg{max-height:130px}
+html body #app-content #overview .portfolio-chart+.portfolio-chart{margin-top:8px;padding-top:8px}
+html body #app-content #overview .warning{font-size:12px;padding:8px;margin:8px 0 0}
+html body #app-content #overview .value-scope{margin-top:8px}
+@media(max-width:600px){html body #app-content #overview .warning{font-size:11px;padding:5px;margin-top:4px}html body #app-content #overview .value-scope{margin-top:4px}}
+
+/* Summary numbers are indivisible; reduce type before splitting a currency value. */
+html body #app-content .finance-body .big{white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums}
+html body #app-content .spending-overview-grid #monthly-progress .big{font-size:clamp(18px,1.7vw,23px)}
+html body #app-content .spending-overview-grid #monthly-progress .g{gap:8px}
+html body #app-content .spending-overview-grid #monthly-progress>div{margin-top:4px}
+html body #app-content .spending-overview-grid #monthly-progress>div>details{margin:6px 0}
+
+@media(max-width:360px){html body #app-content .spending-overview-grid #monthly-progress .big{font-size:17px}}
+
+/* Stocks fills a finance subject slot; shell and navigation stay shared. */
+html body #app-content .stock-workspace{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;padding:16px!important;margin:0;background:#04091bdb!important}
+html body #app-content .stock-workspace>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html body #app-content #stock-result{min-height:0;flex:1}
+/* Stock detail fills its subject: summary above chart/accounts, no document scroll. */
+html body #app-content .stock-workspace:has(.stock-detail-grid){overflow:hidden}
+html body #app-content #stock-result:has(.stock-detail-grid){display:flex;flex-direction:column;gap:12px;overflow:hidden}
+html body #app-content .stock-detail-heading{display:flex;gap:24px;align-items:center;flex:none;min-width:0}
+html body #app-content .stock-summary-heading{flex:0 1 300px;min-width:0}
+html body #app-content .stock-summary-heading h3{font-size:26px;margin:0 0 4px}
+html body #app-content .stock-summary-heading h3>span{font:18px MeleeSIS,sans-serif;color:var(--hub-muted);margin-left:12px}
+html body #app-content .stock-summary-heading p{margin:0;font-size:13px}
+html body #app-content .stock-price-line{display:flex;gap:24px;align-items:center;margin:0;flex:none}
+html body #app-content .stock-price-line .big{font:36px MeleeMenu,sans-serif}
+html body #app-content .stock-price-line .muted{font-size:13px}
+html body #app-content .stock-change{font:24px MeleeMenu,sans-serif}
+html body #app-content :is(.stock-position-metrics,.stock-market-facts){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 20px;margin:0;padding:10px 0;border-block:1px solid #8198bb60;flex:none}
+html body #app-content :is(.stock-position-metrics,.stock-market-facts) dt{font:14px MeleeSIS,sans-serif;color:var(--hub-muted)}
+html body #app-content .stock-position-metrics dd{font:26px MeleeMenu,sans-serif;margin:3px 0 0}
+html body #app-content .stock-market-facts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+html body #app-content .stock-market-facts dd{font:18px MeleeSIS,sans-serif;margin:4px 0 0}
+html body #app-content .stock-detail-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,1fr);gap:24px;overflow:hidden}
+html body #app-content .stock-detail-sidebar{min-height:0;overflow:auto;padding-right:4px}
+html body #app-content .stock-detail-sidebar>h3{font-size:20px;margin:0 0 8px}
+html body #app-content .stock-accounts table{width:100%;border-collapse:collapse;font-size:16px}
+html body #app-content .stock-accounts :is(td,th){padding:8px 4px;border-bottom:1px solid #8198bb60;text-align:right}
+html body #app-content .stock-accounts :is(td,th):first-child{text-align:left}
+html body #app-content .stock-accounts small{display:block;font-size:11px}
+html body #app-content .stock-accounts .stock-account-shares{display:none}
+html body #app-content .stock-method{font-size:13px;margin-top:12px;color:var(--hub-muted)}
+html body #app-content .stock-detail-sidebar>p{font-size:12px}
+html body #app-content .stock-chart-panel{display:flex;flex-direction:column;min-height:0;min-width:0}
+html body #app-content .stock-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html body #app-content .stock-chart-toolbar h3{font-size:20px;margin:0}
+html body #app-content .stock-chart-ranges{display:flex;gap:4px}
+html body #app-content .stock-chart-ranges>.hub-utility-tool{min-width:38px;min-height:40px;padding:6px 8px;font-size:15px}
+html body #app-content .stock-chart-inspection{display:flex;justify-content:space-between;gap:8px;min-height:28px;align-items:center;font:14px system-ui,sans-serif;flex-wrap:wrap}
+html body #app-content .stock-chart-status{font-size:12px;color:var(--hub-muted)}
+html body #app-content .stock-price-chart{display:block;width:100%;flex:1;min-height:120px;touch-action:pan-y;outline-offset:-2px}
+html body #app-content .stock-price-chart text{fill:#c5cdec;font:13px system-ui,sans-serif}
+html body #app-content .stock-chart-line{fill:none;stroke:#79a9fc;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+html body #app-content .stock-chart-grid{fill:none;stroke:#8198bb35;stroke-width:1}
+html body #app-content .stock-chart-crosshair{stroke:#dfc85d;stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
+html body #app-content .stock-chart-dot{fill:#ffd000;stroke:#08112a;stroke-width:2;pointer-events:none}
+html body #app-content .stock-detail-views{display:none}
+html body #app-content .stock-desktop-facts{flex:1;min-width:220px}
+html body #app-content .stock-desktop-facts>.stock-market-facts{padding:0;margin:0;border:0;gap:8px 20px}
+html body #app-content .stock-mobile-facts{display:none}
+@media(max-width:900px){
+ html body #app-content .stock-workspace{padding:10px!important}
+ html body #app-content #stock-result:has(.stock-detail-grid){gap:8px}
+ html body #app-content .stock-desktop-facts{display:none}
+ html body #app-content .stock-mobile-facts{display:block}
+ html body #app-content .stock-detail-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ html body #app-content .stock-summary-heading{grid-column:1}
+ html body #app-content .stock-summary-heading h3{font-size:23px}
+ html body #app-content .stock-summary-heading h3>span{display:block;margin:2px 0 0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ html body #app-content .stock-summary-heading p{font-size:11px}
+ html body #app-content .stock-detail-heading>a{grid-column:2;grid-row:1;font-size:14px;padding:8px 10px}
+ html body #app-content .stock-price-line{grid-column:1/-1;gap:20px}
+ html body #app-content .stock-price-line .big{font-size:30px}
+ html body #app-content .stock-change{font-size:22px}
+ html body #app-content .stock-position-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px 0;gap:6px 14px}
+ html body #app-content .stock-position-metrics dt{font-size:12px}
+ html body #app-content .stock-position-metrics dd{font-size:20px}
+ html body #app-content .stock-detail-views{display:flex;gap:8px;flex:none}
+ html body #app-content .stock-detail-views>button{flex:1;min-height:36px;font-size:15px;padding:6px 10px}
+ html body #app-content .stock-detail-grid{display:flex;gap:0}
+ html body #app-content .stock-detail-grid>.stock-chart-panel,html body #app-content .stock-detail-grid>.stock-detail-sidebar{flex:1;min-width:0}
+ html body #app-content .stock-detail-grid[data-stock-view=chart]>.stock-detail-sidebar,html body #app-content .stock-detail-grid[data-stock-view=accounts]>.stock-chart-panel{display:none}
+ html body #app-content .stock-chart-toolbar{gap:4px}
+ html body #app-content .stock-chart-toolbar h3{display:none}
+ html body #app-content .stock-chart-ranges{width:100%}
+ html body #app-content .stock-chart-ranges>.hub-utility-tool{flex:1;min-width:0;padding:6px 4px;font-size:14px;min-height:36px}
+ html body #app-content .stock-chart-inspection{font-size:12px;gap:2px}
+ html body #app-content .stock-chart-status{font-size:11px}
+ html body #app-content .stock-accounts table{display:table;table-layout:fixed;font-size:13px}
+ html body #app-content .stock-accounts :is(td,th){padding:8px 3px}
+ html body #app-content .stock-accounts :is(th,td):nth-child(2){display:none}
+ html body #app-content .stock-accounts th:first-child{width:38%}
+ html body #app-content .stock-accounts th:nth-child(3),html body #app-content .stock-accounts th:nth-child(4){width:31%}
+ html body #app-content .stock-accounts .stock-account-shares{display:block}
+ html body #app-content .stock-accounts small{font-size:10px}
+}
+
+/* Stock directory reuses the Finance content slot; only its records scroll. */
+/* The table viewport owns scrolling; its padding cannot expose rows above its header. */
+html body #app-content .stock-workspace:has(.stock-position-list){overflow:hidden}
+html body #app-content #stock-result:has(.stock-position-list){display:flex;flex-direction:column;min-height:0}
+html body #app-content .stock-position-list{display:flex;flex-direction:column;flex:1;min-height:0}
+html body #app-content .finance-table-scroll{flex:1;min-height:0;overflow:auto;isolation:isolate;scrollbar-gutter:stable;overscroll-behavior:contain}
+html body #app-content .finance-table-scroll>table{border-collapse:separate;border-spacing:0;margin:0}
+html body #app-content .finance-table-scroll>table>thead>tr>th{position:sticky;top:0;z-index:2;background:#090f22;box-shadow:0 1px 0 #8198bb60}
+html body #app-content .stock-position-list>.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+html body #app-content .stock-position-list h3{margin:0;font-size:24px}
+html body #app-content #stock-positions{width:100%;border-collapse:separate;border-spacing:0;font:18px MeleeSIS,sans-serif}
+html body #app-content #stock-positions :is(th,td){padding:12px 14px;border-bottom:1px solid #8198bb60;text-align:right}
+html body #app-content #stock-positions th{color:var(--hub-muted);font-weight:normal}
+html body #app-content #stock-positions :is(th,td):first-child{text-align:left;width:65%}
+html body #app-content #stock-positions a{display:flex;gap:18px;align-items:baseline;text-decoration:none;min-height:24px}
+html body #app-content #stock-positions a strong{min-width:6ch;color:var(--hub-gold,#ffd000)}
+html body #app-content #stock-positions a span{color:var(--hub-text,#d5daea)}
+html body #app-content #stock-positions tr:hover{background:#8198bb15}
+html body #app-content #stock-positions small{font-size:12px}
+@media(max-width:700px){
+ html body #app-content #stock-positions{display:table;font-size:15px}
+ html body #app-content #stock-positions :is(th,td){padding:10px 5px}
+ html body #app-content #stock-positions a{display:block}
+ html body #app-content #stock-positions a span{display:block;font-size:13px;margin-top:3px}
+ html body #app-content #stock-positions :is(th,td):first-child{width:auto}
+}
